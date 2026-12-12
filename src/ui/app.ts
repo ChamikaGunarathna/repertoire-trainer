@@ -185,7 +185,7 @@ export function startApp(root: HTMLElement, dependencies: AppDependencies): App 
         studies,
         studyIndex,
         chapterIndex: chapter ? (studies[studyIndex]?.chapters.indexOf(chapter) ?? 0) : 0,
-        poolLabel: `Drill pool: ${poolSize} chapters`,
+        poolLabel: `Drill pool: ${poolSize} ${poolSize === 1 ? 'chapter' : 'chapters'}`,
         onMode: setMode,
         onSettings: settingsDialog.open,
         onStudy: (index) => open(studies[index]?.chapters[0]),
@@ -218,9 +218,14 @@ export function startApp(root: HTMLElement, dependencies: AppDependencies): App 
     renderBanner();
     renderHeader();
     if (trainer) renderTrainer(trainer);
-    else panel.replaceChildren(h('p', {}, 'No chapter matches your drill settings.'));
+    else panel.replaceChildren(h('p', {}, emptyText()));
     if (focused) document.getElementById(focused)?.focus();
   };
+
+  const emptyText = (): string =>
+    allChapters().length
+      ? 'No chapter matches your drill settings.'
+      : 'No studies yet. Add a PGN file in Settings (⚙).';
 
   const dismissErrors = (errors: readonly LoadError[]): void => {
     errors.forEach((error) => dismissed.add(error));

@@ -1,11 +1,18 @@
 # repertoire-trainer
 
-A private, browser-based chess pattern trainer. It loads Lichess-style study PGNs and drills
-them, either as guided lessons (Learn mode) or with the notes hidden (Drill mode).
+A browser-based chess pattern trainer that runs on your own computer. It loads Lichess-style
+study PGNs and drills them, either as guided lessons (Learn mode) or with the notes hidden
+(Drill mode).
 
 It is a static site with no backend.
 
 > Status: early development.
+
+![Learn mode: the note and arrows for the move just played](docs/screenshots/learn.png)
+
+![Drill mode: the third hint shows the move as an arrow](docs/screenshots/drill.png)
+
+_The screenshots use a small demo study._
 
 ## Using it
 
@@ -51,17 +58,19 @@ After pulling changes to the dependencies, run `docker compose down -v` and then
 
 ## Studies
 
-The studies are the `.pgn` files in `src/data/studies/`: Caro-Kann, Slav, Opening Traps and any
-you add.
+The repository contains no studies: bring your own. A study is a `.pgn` file in
+`src/data/studies/`, with one game per chapter, such as a study exported from Lichess.
 
 **Add one:** open Settings, choose the side you play, then **Add PGN file**. The file is copied
 into `src/data/studies/` unchanged and joins the drill pool. It never replaces an existing file.
-Commit it with git to keep it. The side applies only to chapters without an `[Orientation]` tag.
+The side applies only to chapters without an `[Orientation]` tag.
 
 You can also copy a file into the folder by hand. Then tick it in Settings to add it to the drill
 pool. Name it `something.black.pgn` if you play Black and it has no `[Orientation]` tags.
 
 **Remove one:** delete its file.
+
+Git ignores your study files, so they exist only on your computer. Back them up yourself.
 
 ## Docs
 
@@ -69,5 +78,15 @@ pool. Name it `something.black.pgn` if you play Black and it has no `[Orientatio
 
 ## Licence
 
-chessground and chessops are GPL-3.0-or-later, so this app is too. Keep the repository private, or
-add a GPL-3.0 `LICENSE` file before making it public.
+Copyright (C) 2026 Chamika Gunarathna.
+
+This program is free software: you can redistribute it and modify it under the terms of the GNU
+General Public License, version 3 or (at your option) any later version. It comes with no
+warranty. See [LICENSE](LICENSE).
+
+It uses [chessground](https://github.com/lichess-org/chessground) and
+[chessops](https://github.com/niklasf/chessops), both GPL-3.0-or-later. The piece drawings in
+`src/styles/pieces/` are the cburnett set by Colin M.L. Burnett, as shipped with chessground,
+changed to have thinner grey outlines.
+
+Study files you add are your own content and are not covered by this licence.

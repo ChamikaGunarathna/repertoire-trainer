@@ -14,3 +14,10 @@ coverage/
 # logs and OS/editor files
 *.log
 .DS_Store
+
+# Study files are the owner's own content and stay on this computer.
+# The two source files and the folder itself are still needed.
+src/data/studies/*
+!src/data/studies/.gitkeep
+!src/data/studies/index.ts
+!src/data/studies/saveStudyFile.ts
