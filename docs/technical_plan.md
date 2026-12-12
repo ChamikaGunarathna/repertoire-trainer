@@ -305,7 +305,7 @@ interface ViewShape { orig: string; dest?: string; brush: 'green' | 'red' | 'yel
 - Brush names match comment colours: `green`, `red`, `yellow`, `blue`. A highlighted square is a shape with `orig` only.
 - **Wrong move**: while the phase is `wrong`, render `viewFen(state)` (the piece stays on the wrong square), with a red circle on that square and a light shake on the board container (CSS class). After `TAKEBACK_DELAY_MS` (600 ms) the UI dispatches `takeback` and the piece goes back.
 - **Promotion** (`board/promotion.ts`): when a pawn reaches the last rank, show a small Q/N/R/B picker over the board before calling `onMove`. Don't auto-queen: the Lasker Trap chapter needs ...fxg1=N+, and ...fxg1=Q is a known wrong move with its own note.
-- **Size**: the board container needs an explicit size. Use a square box with `aspect-ratio: 1` and width `min(100vw - 16px, 70vh, 640px)`. Call `cg.redrawAll()` on window resize or orientation change if the board doesn't follow.
+- **Size**: the board container needs an explicit size. Use a square box with `aspect-ratio: 1`; at 900px and wider its side is the smaller of the window's height and its width less the panel (`styles/main.css`). Call `cg.redrawAll()` on window resize or orientation change if the board doesn't follow.
 
 ---
 
@@ -389,7 +389,7 @@ Desktop browsers. One page, no routing.
 │ [Learn|Drill]   Pool ▾   ⚙    │  top bar
 ├───────────────────────────────┤
 │                               │
-│            board              │  square, max 640px
+│            board              │  square, fills the height
 │                               │
 ├───────────────────────────────┤
 │ Chapter name (Learn / done)   │
@@ -399,7 +399,7 @@ Desktop browsers. One page, no routing.
 └───────────────────────────────┘
 ```
 
-- At 900px and wider, the panel moves to the right of the board.
+- At 900px and wider, the board fills the window's height and is centred, with the panel on its right.
 - In Learn mode, add a chapter list (pick any chapter in order). In Drill mode, Next picks a weighted random chapter.
 - Keyboard: `H` hint, `N` next, `R` retry, `Space` start.
 - `ui/dom.ts`: a tiny `h(tag, attrs, ...children)` helper. Re-render the panel fully on each state change (it's small). Only the board uses an incremental `set()`.

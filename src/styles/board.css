@@ -5,10 +5,10 @@
   margin-inline: auto;
 }
 
-/* Leave room for the side panel; see main.css. */
+/* The size is set with the page layout; see main.css. */
 @media (min-width: 900px) {
   .board {
-    width: min(100vw - 340px, 70vh, 640px);
+    width: var(--board-size);
   }
 }
 
