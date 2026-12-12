@@ -3,7 +3,8 @@ services:
     build: .
     init: true
     ports:
-      - '5173:5173'
+      # Loopback only: the app must never be reachable from the network.
+      - '127.0.0.1:5173:5173'
     volumes:
       - .:/app
       - node_modules:/app/node_modules

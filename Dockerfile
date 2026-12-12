@@ -8,5 +8,6 @@ RUN --mount=type=cache,target=/home/node/.npm,uid=1000,gid=1000 \
     npm ci --no-audit --no-fund --fetch-retries=6 --fetch-timeout=600000
 
 COPY --chown=node:node . .
+# 0.0.0.0 is inside the container only. compose.yaml publishes the port on loopback.
 EXPOSE 5173
 CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
