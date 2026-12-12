@@ -1,0 +1,24 @@
+[ChapterName "Short then long castling"]
+[FEN "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1"]
+
+1. O-O O-O-O *
+
+[ChapterName "Long then short castling"]
+[FEN "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1"]
+
+1. O-O-O O-O *
+
+[ChapterName "En passant"]
+
+1. e4 a6 2. e5 d5 3. exd6 *
+
+[ChapterName "Under-promotion"]
+[FEN "8/P6k/8/8/8/8/7K/8 w - - 0 1"]
+
+1. a8=N *
+
+[ChapterName "Black starts"]
+[FEN "8/7k/8/8/8/8/p6K/8 b - - 0 1"]
+[Orientation "black"]
+
+1... a1=Q *

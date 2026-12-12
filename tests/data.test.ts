@@ -1,15 +1,25 @@
-import { parsePgn } from 'chessops/pgn';
 import { describe, expect, it } from 'vitest';
-import caroKann from '../src/data/studies/caro-kann-repertoire.pgn?raw';
-import openingTraps from '../src/data/studies/opening-traps-guided.pgn?raw';
-import slav from '../src/data/studies/slav-repertoire.pgn?raw';
+import { loadStudy } from '../src/core/pgn/loadStudy';
+import { bundledStudies } from '../src/data/studies';
+
+const loaded = bundledStudies.map(({ id, title, pgn }) => loadStudy(id, title, pgn));
 
 describe('bundled studies', () => {
-  it.each([
-    ['Caro-Kann', caroKann, 23],
-    ['Slav', slav, 22],
-    ['Opening Traps', openingTraps, 24],
-  ])('%s has all its chapters', (_title, pgn, chapters) => {
-    expect(parsePgn(pgn)).toHaveLength(chapters);
+  it('load without errors and with every chapter', () => {
+    expect(loaded.flatMap((result) => result.errors)).toEqual([]);
+    expect(loaded.map(({ study }) => [study.id, study.chapters.length])).toEqual([
+      ['caro', 23],
+      ['slav', 22],
+      ['traps', 24],
+    ]);
+  });
+
+  it('have moves, a student side and a unique key in every chapter', () => {
+    const chapters = loaded.flatMap(({ study }) => study.chapters);
+    for (const chapter of chapters) {
+      expect(chapter.mainlineLength, chapter.name).toBeGreaterThan(0);
+      expect(['white', 'black']).toContain(chapter.orientation);
+    }
+    expect(new Set(chapters.map((chapter) => chapter.key)).size).toBe(chapters.length);
   });
 });

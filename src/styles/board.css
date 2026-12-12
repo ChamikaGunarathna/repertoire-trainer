@@ -1,0 +1,16 @@
+.board {
+  width: min(100vw - 16px, 70vh, 640px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+/* The library's defaults clip the end file letter and hide the others behind pieces. */
+.board coords {
+  z-index: 3;
+}
+
+.board coords.files {
+  left: 0;
+  text-align: left;
+  text-indent: 3px;
+}

@@ -98,6 +98,7 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
     ├── trainer.test.ts
     ├── pickChapter.test.ts
     ├── stats.test.ts
+    ├── view.test.ts
     └── data.test.ts             # every bundled PGN loads and is valid
 ```
 

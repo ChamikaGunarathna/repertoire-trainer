@@ -480,10 +480,10 @@ Each milestone ends with `docker compose run --rm dev sh -c 'npm run typecheck &
 - **Done when:** `docker compose up` shows a placeholder page and all checks pass.
 
 ### M1: Load PGNs and show the board
-- [ ] `core/types.ts`, `core/pgn/comments.ts`, `core/pgn/loadStudy.ts` per §4–5.
-- [ ] Test fixtures and `loadStudy.test.ts`.
-- [ ] Bundle the three PGNs; `src/data/studies/index.ts`; `data.test.ts` passes (23/22/24 chapters, 0 errors).
-- [ ] `board/board.ts` renders a chapter's start position with the right orientation, plus a temporary "step through main line" button.
+- [x] `core/types.ts`, `core/pgn/comments.ts`, `core/pgn/loadStudy.ts` per §4–5.
+- [x] Test fixtures and `loadStudy.test.ts`.
+- [x] Bundle the three PGNs; `src/data/studies/index.ts`; `data.test.ts` passes (23/22/24 chapters, 0 errors).
+- [x] `board/board.ts` renders a chapter's start position with the right orientation, plus a temporary "step through main line" button.
 - **Done when:** any chapter of any study can be stepped through on the board, arrows from comments appear, and all tests pass.
 
 ### M2: Trainer and random chapter
