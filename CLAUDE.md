@@ -80,6 +80,7 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
 │   ├── board/                   # chessground adapter only
 │   │   ├── board.ts             # create/update the board from TrainerState
 │   │   ├── promotion.ts         # promotion picker (Q/R/B/N)
+│   │   ├── knightArrows.ts      # redraws knight-jump arrows as an L
 │   │   └── shapes.ts            # comment shapes / hints -> chessground shapes
 │   ├── ui/                      # DOM rendering + user input
 │   │   ├── dom.ts               # tiny h() element helper
@@ -119,6 +120,7 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
     ├── lichess.test.ts
     ├── library.test.ts
     ├── studyFiles.test.ts
+    ├── knightArrows.test.ts
     └── data.test.ts             # every bundled PGN loads and is valid
 ```
 

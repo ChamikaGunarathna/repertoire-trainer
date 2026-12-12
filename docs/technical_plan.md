@@ -400,6 +400,7 @@ Desktop browsers. One page, no routing.
 ```
 
 - At 900px and wider, the board fills the window's height and is centred, with the panel on its right.
+- Arrows along a knight's jump are drawn as an L (`board/knightArrows.ts`), including arrows drawn with the mouse.
 - In Learn mode, add a chapter list (pick any chapter in order). In Drill mode, Next picks a weighted random chapter.
 - Keyboard: `H` hint, `N` next, `R` retry, `Space` start.
 - `ui/dom.ts`: a tiny `h(tag, attrs, ...children)` helper. Re-render the panel fully on each state change (it's small). Only the board uses an incremental `set()`.

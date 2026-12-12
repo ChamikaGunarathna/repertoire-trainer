@@ -7,6 +7,7 @@ import '@lichess-org/chessground/assets/chessground.cburnett.css';
 import '../styles/board.css';
 import type { BoardView } from '../core/trainer/view';
 import type { PromotionRole } from '../core/types';
+import { bendKnightArrows } from './knightArrows';
 import { showPromotionPicker } from './promotion';
 import { toDrawShapes } from './shapes';
 
@@ -38,6 +39,7 @@ export function createBoard(element: HTMLElement, onMove: MoveListener): BoardHa
     highlight: { lastMove: true, check: true },
     drawable: { enabled: true, visible: true },
   });
+  bendKnightArrows(groundElement);
 
   const moved = (orig: Key, dest: Key): void => {
     const piece = ground.state.pieces.get(dest);
