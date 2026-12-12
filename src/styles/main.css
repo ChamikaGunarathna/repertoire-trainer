@@ -64,3 +64,17 @@ select {
   border: 2px solid #c33;
   border-radius: 6px;
 }
+
+.feedback {
+  margin: 0 0 8px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.feedback.correct {
+  color: light-dark(#1d7a35, #6fd98a);
+}
+
+.feedback.wrong {
+  color: light-dark(#b3261e, #ff8a80);
+}

@@ -69,6 +69,7 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
 │   │   │   └── stats.ts         # recording run results, chapter keys
 │   │   └── util/
 │   │       ├── rng.ts           # seeded RNG (mulberry32)
+│   │       ├── position.ts      # FEN and UCI helpers on top of chessops
 │   │       └── hash.ts          # FNV-1a string hash
 │   ├── board/                   # chessground adapter only
 │   │   ├── board.ts             # create/update the board from TrainerState

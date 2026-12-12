@@ -5,7 +5,7 @@ them, either as guided lessons (Learn mode) or with the notes hidden (Drill mode
 
 It is a static site with no backend.
 
-> Status: early development. You can step through every bundled chapter; the trainer is not built yet.
+> Status: early development. You can drill any chapter with notes shown; Drill mode, hints and stats are not built yet.
 
 ## Requirements
 

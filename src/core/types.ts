@@ -45,3 +45,34 @@ export interface LoadError {
   readonly san: string;
   readonly message: string;
 }
+
+export type Mode = 'learn' | 'drill';
+export type Phase = 'intro' | 'studentToMove' | 'opponentToMove' | 'wrong' | 'done';
+export type PromotionRole = 'queen' | 'rook' | 'bishop' | 'knight';
+
+export interface Feedback {
+  readonly kind: 'correct' | 'knownWrong' | 'wrong';
+  readonly text: string;
+  readonly uci: string; // the move that was played
+}
+
+export interface TrainerState {
+  readonly chapter: Chapter;
+  readonly mode: Mode;
+  readonly path: readonly MoveNode[]; // moves played so far on the chosen line
+  readonly fen: string;
+  readonly phase: Phase;
+  readonly feedback: Feedback | null;
+  readonly hintLevel: 0 | 1 | 2 | 3;
+  readonly mistakes: number;
+  readonly hintsUsed: number; // highest hint level reached at each move, summed
+  readonly opponentVaries: boolean;
+}
+
+export type Action =
+  | { readonly type: 'begin' }
+  | { readonly type: 'studentMove'; readonly uci: string }
+  | { readonly type: 'opponentMove'; readonly rng: () => number }
+  | { readonly type: 'takeback' }
+  | { readonly type: 'hint' }
+  | { readonly type: 'restart' };

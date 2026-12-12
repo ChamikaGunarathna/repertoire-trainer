@@ -487,10 +487,10 @@ Each milestone ends with `docker compose run --rm dev sh -c 'npm run typecheck &
 - **Done when:** any chapter of any study can be stepped through on the board, arrows from comments appear, and all tests pass.
 
 ### M2: Trainer and random chapter
-- [ ] `core/trainer/trainer.ts` per §6, with `trainer.test.ts`.
-- [ ] Board move input → `studentMove`; opponent reply after `OPPONENT_DELAY_MS`; wrong-move flash and takeback after `TAKEBACK_DELAY_MS`.
-- [ ] Promotion picker.
-- [ ] Basic `pickChapter` (uniform random for now) across all chapters; Next and Retry buttons; end-of-chapter screen.
+- [x] `core/trainer/trainer.ts` per §6, with `trainer.test.ts`.
+- [x] Board move input → `studentMove`; opponent reply after `OPPONENT_DELAY_MS`; wrong-move flash and takeback after `TAKEBACK_DELAY_MS`.
+- [x] Promotion picker.
+- [x] Basic `pickChapter` (uniform random for now) across all chapters; Next and Retry buttons; end-of-chapter screen.
 - **Done when:** every chapter in all three studies can be completed by playing the correct moves, and wrong moves (including the known wrong moves in Fishing Pole, Lasker and Mortimer) show the right feedback.
 
 ### M3: Learn/Drill modes and hints

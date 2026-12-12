@@ -1,4 +1,5 @@
-import type { Chapter, LoadError, Study } from '../core/types';
+import { positionNote } from '../core/trainer/trainer';
+import type { LoadError, Study, TrainerState } from '../core/types';
 import { h } from './dom';
 
 export interface PickerProps {
@@ -10,11 +11,12 @@ export interface PickerProps {
 }
 
 export interface PanelProps {
-  readonly chapter: Chapter;
-  readonly note: string;
-  readonly lastMove: string;
-  readonly step: number;
-  readonly onStep: (step: number) => void;
+  readonly state: TrainerState;
+  readonly canContinue: boolean;
+  readonly onStart: () => void;
+  readonly onContinue: () => void;
+  readonly onRetry: () => void;
+  readonly onNext: () => void;
 }
 
 export function renderPicker(props: PickerProps): HTMLElement[] {
@@ -36,38 +38,35 @@ export function renderPicker(props: PickerProps): HTMLElement[] {
 }
 
 export function renderPanel(props: PanelProps): HTMLElement[] {
-  const { chapter, step, onStep } = props;
-  const total = chapter.mainlineLength;
+  const { state } = props;
+  const { chapter, feedback, phase } = state;
   const side = chapter.orientation === 'white' ? 'White' : 'Black';
-  const button = (id: string, label: string, target: number): HTMLButtonElement =>
-    h(
-      'button',
-      {
-        id,
-        type: 'button',
-        disabled: target < 0 || target > total || target === step,
-        onclick: () => onStep(target),
-      },
-      label,
-    );
+  const button = (id: string, label: string, onClick: () => void): HTMLButtonElement =>
+    h('button', { id, type: 'button', onclick: onClick }, label);
 
-  return [
+  const elements: HTMLElement[] = [
     h('h1', {}, chapter.name),
-    h(
-      'p',
-      { class: 'meta' },
-      `You play ${side} · step ${step} of ${total}`,
-      props.lastMove && ` · ${props.lastMove}`,
-    ),
-    h('p', { class: 'note' }, props.note),
+    h('p', { class: 'meta' }, `You play ${side} · ${progress(state)}`),
+  ];
+  if (feedback) {
+    const tone = feedback.kind === 'correct' ? 'correct' : 'wrong';
+    elements.push(h('p', { class: `feedback ${tone}`, role: 'status' }, feedback.text));
+  }
+  // While a move is wrong, only the feedback speaks.
+  elements.push(h('p', { class: 'note' }, phase === 'wrong' ? '' : positionNote(state)));
+  if (phase === 'done') elements.push(h('p', { class: 'result' }, result(state)));
+
+  elements.push(
     h(
       'div',
       { class: 'controls' },
-      button('first', 'Start', 0),
-      button('back', 'Back', step - 1),
-      button('next', 'Next', step + 1),
+      phase === 'intro' && button('start', 'Start', props.onStart),
+      props.canContinue && button('continue', 'Continue', props.onContinue),
+      button('retry', 'Retry', props.onRetry),
+      button('next', 'Next', props.onNext),
     ),
-  ];
+  );
+  return elements;
 }
 
 export function renderErrors(errors: readonly LoadError[], onDismiss: () => void): HTMLElement {
@@ -82,6 +81,24 @@ export function renderErrors(errors: readonly LoadError[], onDismiss: () => void
     ),
     h('button', { type: 'button', onclick: onDismiss }, 'Dismiss'),
   );
+}
+
+function progress(state: TrainerState): string {
+  let last = state.chapter.root[0];
+  while (last?.children[0]) last = last.children[0];
+  const moveNumber = (ply: number): number => Math.ceil(ply / 2);
+  const current = moveNumber(state.path.at(-1)?.ply ?? 0);
+  const mistakes = state.mistakes ? ` · ${count(state.mistakes, 'mistake')}` : '';
+  return `Move ${current} of ${moveNumber(last?.ply ?? 0)}${mistakes}`;
+}
+
+function result(state: TrainerState): string {
+  if (!state.mistakes && !state.hintsUsed) return 'Chapter complete. Clean run!';
+  return `Chapter complete: ${count(state.mistakes, 'mistake')}, ${count(state.hintsUsed, 'hint')}.`;
+}
+
+function count(amount: number, word: string): string {
+  return `${amount} ${word}${amount === 1 ? '' : 's'}`;
 }
 
 function select(
