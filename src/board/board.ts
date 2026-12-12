@@ -12,6 +12,8 @@ import { toDrawShapes } from './shapes';
 
 export interface BoardHandle {
   render(view: BoardView): void;
+  /** True while the promotion picker is open. */
+  isPicking(): boolean;
 }
 
 export type MoveListener = (orig: string, dest: string, promotion?: PromotionRole) => void;
@@ -72,5 +74,5 @@ export function createBoard(element: HTMLElement, onMove: MoveListener): BoardHa
     });
   };
 
-  return { render };
+  return { render, isPicking: () => element.querySelector('.promotion') !== null };
 }

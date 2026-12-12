@@ -5,7 +5,14 @@ them, either as guided lessons (Learn mode) or with the notes hidden (Drill mode
 
 It is a static site with no backend.
 
-> Status: early development. You can drill any chapter with notes shown; Drill mode, hints and stats are not built yet.
+> Status: early development. Learn and Drill modes work; stats and settings are not built yet.
+
+## Using it
+
+- **Learn**: pick a chapter from the lists. Notes are shown. Next goes to the following chapter.
+- **Drill**: a random chapter with its name and notes hidden. Next picks another one.
+- **Hint** reveals more each time. In Drill: the piece to move, then the note, then an arrow.
+- Keyboard: `Space` start or continue, `H` hint, `R` retry, `N` next.
 
 ## Requirements
 

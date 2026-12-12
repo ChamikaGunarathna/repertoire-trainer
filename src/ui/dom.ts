@@ -16,3 +16,14 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   element.append(...children.filter((child) => child !== false && child !== undefined));
   return element;
 }
+
+/**
+ * Click handler that drops focus after a mouse or touch click, so the keyboard shortcuts are not
+ * swallowed by the button. Keyboard activation keeps focus.
+ */
+export function releaseAfterClick(action: () => void): EventListener {
+  return (event) => {
+    if ((event as MouseEvent).detail > 0) (event.currentTarget as HTMLElement).blur();
+    action();
+  };
+}

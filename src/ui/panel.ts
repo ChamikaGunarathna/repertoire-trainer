@@ -1,59 +1,39 @@
-import { positionNote } from '../core/trainer/trainer';
-import type { LoadError, Study, TrainerState } from '../core/types';
-import { h } from './dom';
-
-export interface PickerProps {
-  readonly studies: readonly Study[];
-  readonly studyIndex: number;
-  readonly chapterIndex: number;
-  readonly onStudy: (index: number) => void;
-  readonly onChapter: (index: number) => void;
-}
+import { panelView } from '../core/trainer/view';
+import type { LoadError, TrainerState } from '../core/types';
+import { h, releaseAfterClick } from './dom';
 
 export interface PanelProps {
   readonly state: TrainerState;
   readonly canContinue: boolean;
   readonly onStart: () => void;
   readonly onContinue: () => void;
+  readonly onHint: () => void;
   readonly onRetry: () => void;
   readonly onNext: () => void;
-}
-
-export function renderPicker(props: PickerProps): HTMLElement[] {
-  const study = props.studies[props.studyIndex];
-  return [
-    select(
-      'study',
-      props.studies.map((item) => item.title),
-      props.studyIndex,
-      props.onStudy,
-    ),
-    select(
-      'chapter',
-      study?.chapters.map((chapter) => chapter.name) ?? [],
-      props.chapterIndex,
-      props.onChapter,
-    ),
-  ];
 }
 
 export function renderPanel(props: PanelProps): HTMLElement[] {
   const { state } = props;
   const { chapter, feedback, phase } = state;
+  const view = panelView(state);
   const side = chapter.orientation === 'white' ? 'White' : 'Black';
-  const button = (id: string, label: string, onClick: () => void): HTMLButtonElement =>
-    h('button', { id, type: 'button', onclick: onClick }, label);
+  const button = (
+    id: string,
+    label: string,
+    onClick: () => void,
+    disabled = false,
+  ): HTMLButtonElement =>
+    h('button', { id, type: 'button', disabled, onclick: releaseAfterClick(onClick) }, label);
 
   const elements: HTMLElement[] = [
-    h('h1', {}, chapter.name),
+    ...(view.title === undefined ? [] : [h('h1', {}, view.title)]),
     h('p', { class: 'meta' }, `You play ${side} · ${progress(state)}`),
   ];
   if (feedback) {
     const tone = feedback.kind === 'correct' ? 'correct' : 'wrong';
     elements.push(h('p', { class: `feedback ${tone}`, role: 'status' }, feedback.text));
   }
-  // While a move is wrong, only the feedback speaks.
-  elements.push(h('p', { class: 'note' }, phase === 'wrong' ? '' : positionNote(state)));
+  elements.push(h('p', { class: 'note' }, view.note));
   if (phase === 'done') elements.push(h('p', { class: 'result' }, result(state)));
 
   elements.push(
@@ -62,6 +42,7 @@ export function renderPanel(props: PanelProps): HTMLElement[] {
       { class: 'controls' },
       phase === 'intro' && button('start', 'Start', props.onStart),
       props.canContinue && button('continue', 'Continue', props.onContinue),
+      phase === 'studentToMove' && button('hint', 'Hint', props.onHint, !view.canHint),
       button('retry', 'Retry', props.onRetry),
       button('next', 'Next', props.onNext),
     ),
@@ -99,18 +80,4 @@ function result(state: TrainerState): string {
 
 function count(amount: number, word: string): string {
   return `${amount} ${word}${amount === 1 ? '' : 's'}`;
-}
-
-function select(
-  id: string,
-  labels: readonly string[],
-  selected: number,
-  onPick: (index: number) => void,
-): HTMLSelectElement {
-  const element = h(
-    'select',
-    { id, 'aria-label': id, onchange: () => onPick(element.selectedIndex) },
-    ...labels.map((label, index) => h('option', { selected: index === selected }, label)),
-  );
-  return element;
 }

@@ -263,7 +263,7 @@ The board gives `(orig, dest, promotion?)`. Convert to a chessops move with `par
 | 2 | show the prompt text | arrow for the move |
 | 3 | arrow for the move | arrow (same) |
 
-For castling arrows, use `chessgroundMove()` so the arrow points where the king goes.
+For castling arrows, point at the square the king lands on (`landingSquare` in `core/util/position.ts`); `chessgroundMove()` returns the rook's square.
 
 ### What the panel shows
 
@@ -494,10 +494,10 @@ Each milestone ends with `docker compose run --rm dev sh -c 'npm run typecheck &
 - **Done when:** every chapter in all three studies can be completed by playing the correct moves, and wrong moves (including the known wrong moves in Fishing Pole, Lasker and Mortimer) show the right feedback.
 
 ### M3: Learn/Drill modes and hints
-- [ ] Mode toggle; panel rules from the table in §6.
-- [ ] Hint ladder (`hints.ts`) with tests; chapter name hidden in Drill until `done`.
-- [ ] Learn-mode chapter list.
-- [ ] Keyboard shortcuts.
+- [x] Mode toggle; panel rules from the table in §6.
+- [x] Hint ladder (`hints.ts`) with tests; chapter name hidden in Drill until `done`.
+- [x] Learn-mode chapter list.
+- [x] Keyboard shortcuts.
 - **Done when:** a Drill run shows no notes or name until hints or the end, and each hint level shows the right thing on the board.
 
 ### M4: Stats, weighted picking, settings

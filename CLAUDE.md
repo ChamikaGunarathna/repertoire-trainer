@@ -79,6 +79,7 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
 │   │   ├── dom.ts               # tiny h() element helper
 │   │   ├── app.ts               # layout, owns timers (opponent delay, takeback delay)
 │   │   ├── panel.ts             # notes, feedback, buttons
+│   │   ├── keyboard.ts          # shortcuts: H, N, R, Space
 │   │   └── settings.ts          # pool filters, mode, backup/restore
 │   ├── storage/
 │   │   └── store.ts             # the ONLY module that touches localStorage
