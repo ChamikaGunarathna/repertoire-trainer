@@ -1,0 +1,421 @@
+[Event "CARO-KANN: 1. Intro: the Caro-Kann plan"]
+[ChapterName "1. Intro: the Caro-Kann plan"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ Welcome to your Caro-Kann! One plan for every line: pawns on c6 and d5, bishop OUT (to f5 or g4) BEFORE you play ...e6, then ...e6, knights out, castle. White moves first. }
+1. e4
+{ Play ...c6! It prepares ...d5 and keeps the road open for your light-squared bishop. }
+1... c6 ( 1... e5
+{ Not in this repertoire! After ...e5 White can attack f7 with Qh5 and Bc4 - the games you were losing. Play ...c6. }
+) ( 1... d5 { That's the Scandinavian. Stay in your system: ...c6 first. } ) 2.
+d4 { White grabs the centre. Hit back: ...d5! } 2... d5
+{ Now White must decide what to do with the e4 pawn:
+- Defend it (3.Nc3 or 3.Nd2): take with ...dxe4, then ...Bf5.
+- Push it (3.e5): ...Bf5, then ...e6 and ...c5.
+- Trade it (3.exd5): ...cxd5, then ...Nc6 and ...Nf6.
+Each chapter teaches one of these. [%csl Gc6,Gd5][%cal Gc8f5] }
+*
+
+
+[Event "CARO-KANN: 2. Classical: 6.h4 (main line)"]
+[ChapterName "2. Classical: 6.h4 (main line)"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ The Classical Caro-Kann, main line. } 1. e4 { Remember? ...c6 } 1... c6 2. d4
+{ Hit back in the centre: ...d5 } 2... d5 3. Nc3
+{ White defends e4 with a knight. Take it: ...dxe4! } 3... dxe4 4. Nxe4
+{ The key move of the Caro-Kann: bring your bishop out and hit the knight! }
+4... Bf5 ( 4... Nd7
+{ Playable, but risky to remember: if White plays Qe2 and you answer ...Ngf6??, Nd6 is smothered mate! Keep it simple: ...Bf5. }
+) ( 4... e6
+{ Too early - now your c8 bishop is locked in. Bishop out first: ...Bf5. } ) 5.
+Ng3
+{ Your bishop is attacked. Drop back to g6 - it stays on the same great diagonal. }
+5... Bg6 6. h4
+{ Danger! White wants h5 to chase your bishop. Give it an escape square: ...h6! }
+6... h6 ( 6... e6
+{ Then 7.h5 chases your bishop and h7 is blocked by your own pawn, so it has no good square. Make room first with ...h6. }
+) ( 6... Nd7
+{ Then 7.h5 chases your bishop and h7 is blocked by your own pawn. Make room first with ...h6. }
+) 7. Nf3
+{ Develop the queen's knight to d7. It guards e5, so White's knight can't jump there. }
+7... Nd7 8. h5
+{ Your bishop is hit again, but now it has h7. Retreat: ...Bh7. } 8... Bh7 9.
+Bd3 { Trade off White's best attacking piece: ...Bxd3. } 9... Bxd3 10. Qxd3
+{ NOW play ...e6. Your bishop is already outside the pawn chain, so this costs nothing. }
+10... e6 11. Bd2 { Develop: ...Ngf6. } 11... Ngf6 12. O-O-O
+{ White castles queenside. Get ready to castle: ...Be7. } 12... Be7 13. Kb1
+{ Castle! ...O-O } 13... O-O
+{ Done! Safe king, every piece out, no weaknesses. Plan: ...Qc7 and ...Rfd8, then ...c5 to hit the centre. White's king is on the queenside, so the ...c5 break is also an attack. [%cal Gd8c7,Gc6c5] }
+*
+
+
+[Event "CARO-KANN: 3. Classical: 6.Nf3"]
+[ChapterName "3. Classical: 6.Nf3"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ Classical Caro-Kann when White develops with 6.Nf3. } 1. e4
+{ Remember? ...c6 } 1... c6 2. d4 { Hit back in the centre: ...d5 } 2... d5 3.
+Nc3 { Take it: ...dxe4 } 3... dxe4 4. Nxe4 { Bishop out! ...Bf5 } 4... Bf5 5.
+Ng3 { Retreat to g6. } 5... Bg6 6. Nf3
+{ Same plan: ...Nd7 first, so White's knight can't jump to e5 and hit your bishop. }
+6... Nd7 ( 6... e6
+{ Fine, but ...Nd7 first is more accurate: it stops Ne5, which would attack your bishop on g6. }
+) 7. Bd3 { White offers a bishop trade. Accept: ...Bxd3 } 7... Bxd3 8. Qxd3
+{ ...e6 - your bishop is already out, so the pawn can go. } 8... e6 9. O-O
+{ Develop: ...Ngf6 } 9... Ngf6 10. Re1 { ...Be7, then castle. } 10... Be7 11.
+c4 { Castle! ...O-O } 11... O-O
+{ Same happy position: safe king, no weak pawns. Plan: ...Qc7 and ...Rfd8, then break with ...c5 to challenge d4. [%cal Gd8c7,Gc6c5] }
+*
+
+
+[Event "CARO-KANN: 4. Classical: 6.Bc4"]
+[ChapterName "4. Classical: 6.Bc4"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ Classical Caro-Kann when White aims a bishop at f7. } 1. e4
+{ Remember? ...c6 } 1... c6 2. d4 { Hit back in the centre: ...d5 } 2... d5 3.
+Nc3 { ...dxe4 } 3... dxe4 4. Nxe4 { ...Bf5 } 4... Bf5 5. Ng3 { ...Bg6 } 5...
+Bg6 6. Bc4 { White's bishop aims at f7 and e6. Shut it out with ...e6! } 6...
+e6 ( 6... Nf6
+{ Good idea, but first block the bishop's diagonal with ...e6 - then f7 is safe. }
+) 7. N1e2 { Develop your knight: ...Nf6 } 7... Nf6 8. Nf4
+{ ...Bd6 - develop and challenge the f4 knight. } 8... Bd6 9. Nxg6
+{ Recapture with the h-pawn! Your h8 rook now looks straight down the h-file at h2. }
+9... hxg6
+{ Plan: ...Nbd7 and ...Qc7, then castle. If White castles short, your rook and your d6 bishop both aim at h2. [%cal Gh8h2,Gd6h2] }
+( 9... fxg6
+{ Take with the h-pawn instead: ...fxg6 weakens e6 and your king. ...hxg6 opens the h-file for your rook. }
+) *
+
+
+[Event "CARO-KANN: 5. Classical: 5.Nc5"]
+[ChapterName "5. Classical: 5.Nc5"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ Classical Caro-Kann when White's knight jumps to c5. } 1. e4
+{ Remember? ...c6 } 1... c6 2. d4 { Hit back in the centre: ...d5 } 2... d5 3.
+Nc3 { ...dxe4 } 3... dxe4 4. Nxe4 { ...Bf5 } 4... Bf5 5. Nc5
+{ The knight attacks b7! Kick it away with ...b6. } 5... b6 6. Nb3
+{ ...e6 - your bishop is already out. } 6... e6 7. Nf3 { ...Nd7 } 7... Nd7 8.
+Bd3 { Trade: ...Bxd3 } 8... Bxd3 9. Qxd3 { ...Ngf6 } 9... Ngf6 10. O-O
+{ Bishop out, then castle: ...Bd6 } 10... Bd6 11. Re1 { Castle! ...O-O } 11...
+O-O
+{ Solid as a rock. Plan: ...Qc7, ...Rfd8 and later ...c5. [%cal Gd8c7,Gc6c5] }
+*
+
+
+[Event "CARO-KANN: 6. 3.Nd2: same plan"]
+[ChapterName "6. 3.Nd2: same plan"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ 3.Nd2 is played by many strong players, but for you it changes nothing. } 1.
+e4 { Remember? ...c6 } 1... c6 2. d4 { Hit back in the centre: ...d5 } 2... d5
+3. Nd2 { Same idea as 3.Nc3: White defends e4. Take it: ...dxe4 } 3... dxe4 4.
+Nxe4 { ...Bf5! } 4... Bf5 5. Ng3 { ...Bg6 } 5... Bg6 6. h4
+{ ...h6! Make room for the bishop. } 6... h6 7. Nf3 { ...Nd7 } 7... Nd7 8. h5
+{ ...Bh7 } 8... Bh7
+{ This is exactly the 6.h4 main line. Keep going with ...e6, ...Ngf6, ...Be7 and castle. }
+*
+
+
+[Event "CARO-KANN: 7. Advance: 4.Nf3 and 5.Be2"]
+[ChapterName "7. Advance: 4.Nf3 and 5.Be2"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ The Advance Variation: White pushes 3.e5. } 1. e4 { Remember? ...c6 } 1... c6
+2. d4 { Hit back in the centre: ...d5 } 2... d5 3. e5
+{ White pushes past you. Bishop out BEFORE ...e6: ...Bf5! } 3... Bf5 ( 3... e6
+{ Now your bishop is stuck behind your pawns - that's a French. ...Bf5 first. }
+) ( 3... c5 { Possible, but stick to the plan: bishop out with ...Bf5 first. }
+) 4. Nf3 { Now ...e6. } 4... e6 5. Be2 { Hit White's centre: ...c5! } 5... c5
+6. O-O { More pressure on d4: ...Nc6 } 6... Nc6 7. c3
+{ Pile up on d4 and b2: ...Qb6! } 7... Qb6
+{ Every piece points at d4. Next ...cxd4, then ...Nge7 and ...Nf5. Play ...cxd4 BEFORE ...Nge7: a knight on e7 blocks your f8 bishop, and then dxc5 can win a pawn. [%cal Gc5d4,Gg8e7,Ge7f5] }
+*
+
+
+[Event "CARO-KANN: 8. Advance: 4.Nf3 and 5.Bd3"]
+[ChapterName "8. Advance: 4.Nf3 and 5.Bd3"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ Advance Variation when White offers to trade light-squared bishops. } 1. e4
+{ Remember? ...c6 } 1... c6 2. d4 { Hit back in the centre: ...d5 } 2... d5 3.
+e5 { ...Bf5 } 3... Bf5 4. Nf3 { ...e6 } 4... e6 5. Bd3
+{ Trade bishops! ...Bxd3 } 5... Bxd3 6. Qxd3 { Strike the centre: ...c5 } 6...
+c5 7. O-O { ...Nc6 - more pressure on d4. } 7... Nc6 8. c3
+{ Add the queen: ...Qb6 hits d4 and b2. } 8... Qb6
+{ All your pieces aim at d4. Next ...cxd4, then ...Nge7 and ...Nf5, where the knight hits d4 again. [%cal Gg8e7,Ge7f5] }
+*
+
+
+[Event "CARO-KANN: 9. Advance: 4.Nc3 and 5.g4 (sharp)"]
+[ChapterName "9. Advance: 4.Nc3 and 5.g4 (sharp)"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ The sharpest Advance line. Two ideas: keep your bishop safe and hit d4. } 1.
+e4 { Remember? ...c6 } 1... c6 2. d4 { Hit back in the centre: ...d5 } 2... d5
+3. e5 { ...Bf5 } 3... Bf5 4. Nc3 { ...e6 } 4... e6 5. g4
+{ White chases your bishop. Retreat to g6. } 5... Bg6 6. Nge2
+{ Hit the centre: ...c5! } 6... c5 7. h4
+{ White wants h5 to chase your bishop again. Make room: ...h6! } 7... h6
+{ Now ...Bh7 is always available. Next: ...Nc6 and ...Qb6 or ...cxd4, attacking d4 while White's pawns are far forward. If you ever get lost here, remember the two ideas: keep the bishop safe, hit d4. [%cal Gb8c6,Gd8b6] }
+( 7... Nc6
+{ Careful: after 8.h5 your bishop on g6 gets kicked and h7 is blocked by your own pawn. Make room with ...h6 first. }
+) *
+
+
+[Event "CARO-KANN: 10. Advance: 4.h4 (bishop trap!)"]
+[ChapterName "10. Advance: 4.h4 (bishop trap!)"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ Watch out for this trap - it catches a lot of club players. } 1. e4
+{ Remember? ...c6 } 1... c6 2. d4 { Hit back in the centre: ...d5 } 2... d5 3.
+e5 { ...Bf5 } 3... Bf5 4. h4
+{ White wants g4 and h5 to trap your bishop. Stop the h-pawn: ...h5! } 4... h5
+( 4... e6
+{ Trap! 5.g4 Bg6 6.h5 Be4 7.f3 and your bishop is lost. Stop the h-pawn first with ...h5. }
+) 5. Bd3 { Trade: ...Bxd3 } 5... Bxd3 6. Qxd3 { ...e6 } 6... e6 7. Nf3
+{ ...c5! } 7... c5 8. c3 { ...Nc6 } 8... Nc6
+{ Plan: ...Qb6, then ...cxd4 and ...Nge7-f5. Your h5 pawn stops g4 for good. [%cal Gd8b6,Gc5d4] }
+*
+
+
+[Event "CARO-KANN: 11. Advance: 4.c3"]
+[ChapterName "11. Advance: 4.c3"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ Advance Variation when White first supports d4 with c3. } 1. e4
+{ Remember? ...c6 } 1... c6 2. d4 { Hit back in the centre: ...d5 } 2... d5 3.
+e5 { ...Bf5 } 3... Bf5 4. c3 { ...e6 } 4... e6 5. Nf3 { ...c5 } 5... c5 6. Be2
+{ ...Nc6 } 6... Nc6 7. O-O { Put pressure on d4 and b2: ...Qb6! } 7... Qb6
+{ Next ...cxd4, ...Nge7 and ...Nf5. Every piece points at d4. [%cal Gg8e7,Ge7f5] }
+*
+
+
+[Event "CARO-KANN: 12. Exchange: 4.Bd3"]
+[ChapterName "12. Exchange: 4.Bd3"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ The Exchange Variation: White trades on d5. } 1. e4 { Remember? ...c6 } 1...
+c6 2. d4 { Hit back in the centre: ...d5 } 2... d5 3. exd5
+{ White trades. Recapture with the c-pawn: ...cxd5 } 3... cxd5 ( 3... Qxd5
+{ Your queen gets chased by Nc3. Take with the pawn: ...cxd5. } ) 4. Bd3
+{ Develop and hit d4: ...Nc6 } 4... Nc6 5. c3 { ...Nf6 } 5... Nf6 6. Bf4
+{ Bishop out BEFORE ...e6: ...Bg4 } 6... Bg4 7. Qb3
+{ White attacks b7 and d5. Defend both with ...Qd7. } 7... Qd7 8. Nd2 { ...e6 }
+8... e6 9. Ngf3 { ...Be7 - keep your queen on d7, where it guards b7. } 9...
+Be7 10. O-O { Castle! ...O-O } 10... O-O 11. Rae1
+{ Your plan is on the queenside. Prepare ...b5 with ...a6. } 11... a6
+{ Next comes the minority attack: ...b5 and ...b4 to break up White's queenside pawns. Careful: White's f4 bishop covers b8, so don't put a rook there. If White's knight jumps to e5, trade it with ...Nxe5. [%cal Gb7b5,Gb5b4][%csl Rb8] }
+( 11... Rab8
+{ Careful! White's bishop on f4 covers b8: Bxb8 wins your rook. Prepare ...b5 with ...a6 instead. }
+) *
+
+[Event "CARO-KANN: 13. Exchange: 4.Nf3 and the d4 trap"]
+[ChapterName "13. Exchange: 4.Nf3 and the d4 trap"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ Exchange Variation with Nf3 - and a trap you must know. } 1. e4
+{ Remember? ...c6 } 1... c6 2. d4 { Hit back in the centre: ...d5 } 2... d5 3.
+exd5 { ...cxd5 } 3... cxd5 4. Nf3 { ...Nc6 } 4... Nc6 5. Bd3
+{ Bishop out: ...Bg4, pinning the knight. } 5... Bg4 6. O-O
+{ The d4 pawn looks free... but it's a TRAP! Calmly play ...e6. } 6... e6 (
+6... Nxd4
+{ TRAP! 7.Nxd4! Bxd1 8.Bb5+ Qd7 9.Bxd7+ Kxd7 10.Rxd1 and White is a piece up. Never grab d4 while your bishop pins the f3 knight. Play ...e6. }
+) 7. c3 { ...Nf6 } 7... Nf6 8. Nbd2 { ...Bd6 } 8... Bd6 9. Re1
+{ Castle! ...O-O } 9... O-O
+{ Same structure as the last chapter. Plan: ...Qc7, ...Rab8, then ...b5 and ...b4. [%cal Gd8c7,Gb7b5] }
+*
+
+
+[Event "CARO-KANN: 14. Panov: 4.c4"]
+[ChapterName "14. Panov: 4.c4"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ The Panov Attack: White attacks d5 with c4. } 1. e4 { Remember? ...c6 } 1...
+c6 2. d4 { Hit back in the centre: ...d5 } 2... d5 3. exd5 { ...cxd5 } 3...
+cxd5 4. c4 { White attacks d5 again. Develop: ...Nf6 } 4... Nf6 5. Nc3
+{ ...e6 - solid. } 5... e6 6. Nf3 { ...Be7 } 6... Be7 7. cxd5
+{ Recapture with the knight: ...Nxd5 } 7... Nxd5 8. Bd3 { ...Nc6 } 8... Nc6 9.
+O-O { Castle! ...O-O } 9... O-O 10. Re1 { Aim at the isolated d4 pawn: ...Bf6 }
+10... Bf6
+{ White's d4 pawn is isolated. Keep a knight on d5 (no pawn can ever kick it), pile up on d4 with ...Bf6, ...Qb6 or ...Rd8, and trade pieces - every trade makes that pawn weaker. [%csl Rd4][%cal Gf6d4] }
+*
+
+
+[Event "CARO-KANN: 15. Fantasy: 3.f3"]
+[ChapterName "15. Fantasy: 3.f3"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ The Fantasy Variation: White protects e4 with a pawn. } 1. e4
+{ Remember? ...c6 } 1... c6 2. d4 { Hit back in the centre: ...d5 } 2... d5 3.
+f3
+{ Here we use a rock-solid setup: ...e6. (This is the one line where your bishop waits.) }
+3... e6 4. Nc3 { ...Nf6 } 4... Nf6 5. e5 { ...Nfd7 } 5... Nfd7 6. f4
+{ Hit the base of White's pawn chain: ...c5! } 6... c5 7. Nf3 { ...Nc6 } 7...
+Nc6 8. Be3 { Pile up on d4: ...Qb6! } 8... Qb6
+{ You're pressing on d4. Next ...cxd4, ...Be7 and castle; your c8 bishop comes out later via d7. Don't rush to grab b2 - White's rook comes to b1 and your queen can get trapped. [%cal Gc5d4,Gb6d4] }
+*
+
+
+[Event "CARO-KANN: 16. Two Knights: 2.Nc3 d5 3.Nf3"]
+[ChapterName "16. Two Knights: 2.Nc3 d5 3.Nf3"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ When White develops knights instead of playing d4. } 1. e4 { ...c6 } 1... c6
+2. Nc3 { ...d5 anyway! } 2... d5 3. Nf3
+{ Bishop out: ...Bg4, pinning the knight. } 3... Bg4 4. h3
+{ Take the knight: ...Bxf3 } 4... Bxf3 5. Qxf3 { ...e6 } 5... e6 6. d3
+{ ...Nf6 } 6... Nf6 7. g3 { Pin the knight: ...Bb4 } 7... Bb4 8. Bd2
+{ Gain space with tempo: ...d4! } 8... d4 9. Nb1 { Trade bishops: ...Bxd2+ }
+9... Bxd2+ 10. Nxd2 { Grab more space: ...e5 } 10... e5
+{ Your pawns on d4 and e5 own the centre, and White's bishop on g2 bites on granite. Plan: ...c5, ...Nc6 and castle. [%cal Gc6c5,Gb8c6] }
+*
+
+
+[Event "CARO-KANN: 17. Early queen: 2.Nc3 d5 3.Qf3"]
+[ChapterName "17. Early queen: 2.Nc3 d5 3.Qf3"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ White brings the queen out early - punish it with development. } 1. e4
+{ ...c6 } 1... c6 2. Nc3 { ...d5 } 2... d5 3. Qf3 { Take the pawn: ...dxe4 }
+3... dxe4 4. Nxe4 { Develop with tempo: ...Nf6! } 4... Nf6 5. Nxf6+
+{ Take back with the e-pawn: ...exf6. Your pieces get open lines and the f6 pawn blocks the queen's path to f7. }
+5... exf6 6. Bc4
+{ f7 is guarded by your king and the queen is blocked. Develop: ...Bd6 } 6...
+Bd6 7. Ne2 { Castle! ...O-O } 7... O-O
+{ Lead in development and a safe king. Plan: ...Re8, ...Nd7, ...Qc7. The early queen achieved nothing. [%cal Gf8e8,Gb8d7] }
+*
+
+
+[Event "CARO-KANN: 18. 2.d3 (King's Indian Attack)"]
+[ChapterName "18. 2.d3 (King's Indian Attack)"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ When White plays slowly with d3, Nd2 and g3. } 1. e4 { ...c6 } 1... c6 2. d3
+{ Take the centre: ...d5 } 2... d5 3. Nd2
+{ White isn't fighting for the centre - grab it all with ...e5! } 3... e5 4.
+Ngf3 { ...Bd6 } 4... Bd6 5. g3 { ...Nf6 } 5... Nf6 6. Bg2 { Castle! ...O-O }
+6... O-O 7. O-O { ...Re8, guarding e5. } 7... Re8 8. Re1 { ...Nbd7 } 8... Nbd7
+{ Big centre, safe king. Plan: ...a5 and ...Qc7. If White plays exd5, recapture ...cxd5 and you have two strong centre pawns. [%cal Ga7a5,Gd8c7] }
+*
+
+
+[Event "CARO-KANN: 19. 2.c4"]
+[ChapterName "19. 2.c4"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ When White plays 2.c4 to stop ...d5. } 1. e4 { ...c6 } 1... c6 2. c4
+{ ...d5 anyway! } 2... d5 3. exd5 { ...cxd5 } 3... cxd5 4. cxd5
+{ Don't take back yet - develop with ...Nf6, then win the d5 pawn back with the knight. }
+4... Nf6 ( 4... Qxd5
+{ Your queen gets hit by Nc3. Develop first with ...Nf6 and take back with the knight. }
+) 5. Nc3 { ...Nxd5 } 5... Nxd5 6. Nf3 { ...Nc6 } 6... Nc6 7. Bb5 { ...e6 } 7...
+e6 8. O-O { ...Be7 } 8... Be7 9. d4 { Castle! ...O-O } 9... O-O
+{ This is the Panov structure: White's d4 pawn is isolated. Blockade d5, trade pieces, attack d4. [%csl Rd4] }
+*
+
+
+[Event "CARO-KANN: 20. 2.Bc4 and 3.exd5"]
+[ChapterName "20. 2.Bc4 and 3.exd5"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ The Hillbilly Attack: 2.Bc4. } 1. e4 { ...c6 } 1... c6 2. Bc4
+{ Hit the bishop: ...d5! } 2... d5 3. exd5 { ...cxd5 } 3... cxd5 4. Bb5+
+{ Block with the bishop: ...Bd7 } 4... Bd7 5. Bxd7+
+{ Take with the queen: ...Qxd7 - it keeps guarding d5. } 5... Qxd7 ( 5... Nxd7
+{ The knight blocks your queen's guard of d5, so White's queen can come to f3 and hit it. Take with the queen instead. }
+) 6. d4 { ...Nc6 } 6... Nc6 7. Nf3 { ...Nf6 } 7... Nf6 8. O-O { ...e6 } 8... e6
+9. c3 { ...Bd6 } 9... Bd6 10. Re1 { Castle! ...O-O } 10... O-O
+{ Equal and solid. Plan: ...Rac8 and use the open c-file. [%cal Ga8c8] } *
+
+
+[Event "CARO-KANN: 21. 2.Bc4 and 3.Bb3: the queen attack"]
+[ChapterName "21. 2.Bc4 and 3.Bb3: the queen attack"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ Bishop plus queen against f7 - here's how to stop it. } 1. e4 { ...c6 } 1...
+c6 2. Bc4 { ...d5! } 2... d5 3. Bb3 { Take the pawn: ...dxe4 } 3... dxe4 4. Qh5
+{ White attacks f7 with queen AND bishop! Block the bishop with ...e6. } 4...
+e6 ( 4... Nf6
+{ Qxf7+ wins a pawn and your king has to walk. Block the bishop's line with ...e6 first. }
+) 5. Nc3 { Develop with tempo: ...Nf6 hits the queen. } 5... Nf6 6. Qe2
+{ ...Nbd7 } 6... Nbd7 7. Nxe4 { Trade: ...Nxe4 } 7... Nxe4 8. Qxe4
+{ ...Nf6, hitting the queen again. } 8... Nf6 9. Qe2
+{ Bishop out, then castle: ...Bd6 } 9... Bd6
+{ Attack beaten off, and you're ahead in development. Castle next, then ...Qc7 and ...e5 or ...c5. }
+*
+
+
+[Event "CARO-KANN: 22. 2.Nf3 d5 3.d3"]
+[ChapterName "22. 2.Nf3 d5 3.d3"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ When White avoids d4 and plays d3. } 1. e4 { ...c6 } 1... c6 2. Nf3 { ...d5 }
+2... d5 3. d3 { Take and trade queens: ...dxe4 } 3... dxe4 4. dxe4
+{ ...Qxd1+ - White's king loses the right to castle. } 4... Qxd1+ 5. Kxd1
+{ Bishop out: ...Bg4, pinning the knight. } 5... Bg4 6. Be2 { ...Nd7 } 6... Nd7
+7. Nbd2 { ...Ngf6 } 7... Ngf6
+{ Comfortable: White's king is stuck in the middle. Plan: ...e5 or ...e6, then ...O-O-O to put your rook on the d-file. [%cal Ge8c8] }
+*
+
+
+[Event "CARO-KANN: 23. Early queen: 2.Qf3"]
+[ChapterName "23. Early queen: 2.Qf3"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+[Result "*"]
+
+{ White's queen comes out on move 2 - kick it around. } 1. e4 { ...c6 } 1... c6
+2. Qf3 { ...d5 - fight for the centre. } 2... d5 3. exd5 { ...cxd5 } 3... cxd5
+4. Bb5+ { Block with the knight: ...Nc6 } 4... Nc6 5. Nc3 { ...Nf6 } 5... Nf6
+6. Nge2 { Bishop out WITH TEMPO: ...Bg4 hits the queen! } 6... Bg4 7. Qg3
+{ ...e6 } 7... e6 8. d3 { ...Bd6 - attack the queen again! } 8... Bd6 9. Bf4
+{ Trade: ...Bxf4 } 9... Bxf4 10. Nxf4 { Castle! ...O-O } 10... O-O
+{ Every piece out and your king is safe, while White's queen got pushed around. Plan: ...Rc8 and ...Qb6, or ...e5 when ready. [%cal Ga8c8,Gd8b6] }
+*

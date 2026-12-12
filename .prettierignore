@@ -1,0 +1,6 @@
+dist/
+package-lock.json
+# owner-maintained content: never reformat
+src/data/studies/*.pgn
+CLAUDE.md
+docs/
