@@ -21,18 +21,19 @@ It's a static site: no backend. It runs on desktop and on an iPhone (home-screen
 
 ## Commands
 
+Everything runs in Docker. Don't run `npm` or `node` on the host.
+
 ```bash
-npm install          # install dependencies
-npm run dev          # local dev server
-npm run build        # production build (type-checks first)
-npm run preview      # serve the production build
-npm run typecheck    # tsc --noEmit
-npm test             # vitest run
-npm run test:watch   # vitest in watch mode
-npm run format       # prettier --write .
+docker compose up --build                           # dev server on :5173
+docker compose run --rm dev npm install <package>   # add a dependency
+docker compose run --rm dev npm run typecheck       # tsc --noEmit
+docker compose run --rm dev npm test                # vitest run
+docker compose run --rm dev npm run test:watch      # vitest in watch mode
+docker compose run --rm dev npm run build           # production build (type-checks first)
+docker compose run --rm dev npm run format          # prettier --write .
 ```
 
-Before saying a task is done, run: `npm run typecheck && npm test && npm run build`, and say so if anything fails.
+Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run typecheck && npm test && npm run build'`, and say so if anything fails.
 
 ## Repository layout
 
@@ -42,6 +43,9 @@ Before saying a task is done, run: `npm run typecheck && npm test && npm run bui
 ├── README.md
 ├── docs/
 │   └── technical_plan.md
+├── Dockerfile                   # dev container
+├── compose.yaml                 # one service: dev
+├── .dockerignore
 ├── index.html
 ├── package.json
 ├── tsconfig.json

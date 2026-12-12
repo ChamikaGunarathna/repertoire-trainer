@@ -31,6 +31,8 @@ A private web app that drills opening lines and traps stored as Lichess-style st
 
 ## 2. Stack
 
+Everything runs in Docker (see §13): a Node 24 development container. No Node is needed on the host.
+
 Use current stable versions. At the time of writing (Dec 2026):
 
 | Purpose | Package | Version seen | Licence |
@@ -453,26 +455,29 @@ Mobile first. One page, no routing.
 
 ---
 
-## 13. Build and deploy (milestone 6)
+## 13. Running and deployment
 
-- `vite.config.ts`: set `base` to `'/<repo-name>/'` for GitHub Pages (or `'/'` for Cloudflare Pages).
-- GitHub Pages: a workflow that runs `npm ci && npm test && npm run build` and deploys `dist/` with `actions/deploy-pages`.
+- Docker is the only supported way to run the app (owner decision, 2026-12-12).
+- For now there is only a development environment: `compose.yaml` has one service, `dev` (Vite on port 5173).
+- Production serving, deployment, the PWA and offline use are deferred until the owner asks for them (milestone 6). The notes below are kept for then.
 - PWA with `vite-plugin-pwa`:
   - manifest (name, short_name, 192 and 512 px icons, `display: standalone`, theme colour);
   - precache the built assets so drills work offline.
+- HTTPS: offline use needs a service worker, which browsers only allow over HTTPS (or on `localhost`). The iPhone therefore needs HTTPS in front of the app, for example a reverse proxy with a certificate, or a tunnel. Decide when M6 starts.
 - On iPhone: open the site in Safari → Share → Add to Home Screen.
 
 ---
 
 ## 14. Milestones
 
-Each milestone ends with `npm run typecheck && npm test && npm run build` passing and the manual QA items checked.
+Each milestone ends with `docker compose run --rm dev sh -c 'npm run typecheck && npm test && npm run build'` passing and the manual QA items checked.
 
 ### M0: Scaffold
 - [x] Vite vanilla-ts project; strict `tsconfig` (see CLAUDE.md); Prettier config; npm scripts from CLAUDE.md.
 - [x] Vitest set up (node environment); one passing sample test.
 - [x] Folder layout from CLAUDE.md with empty modules; README with commands.
-- **Done when:** `npm run dev` shows a placeholder page and all checks pass.
+- [x] `Dockerfile` and `compose.yaml` (dev server).
+- **Done when:** `docker compose up` shows a placeholder page and all checks pass.
 
 ### M1: Load PGNs and show the board
 - [ ] `core/types.ts`, `core/pgn/comments.ts`, `core/pgn/loadStudy.ts` per §4–5.
@@ -506,9 +511,9 @@ Each milestone ends with `npm run typecheck && npm test && npm run build` passin
 - [ ] Error handling (bad ID, private without token, 429, offline).
 - **Done when:** pasting the link of one of the owner's Unlisted studies adds it to the pool and it plays like a bundled study.
 
-### M6: Home-screen app and hosting
+### M6: Home-screen app and hosting (deferred)
 - [ ] PWA manifest, icons, offline precache.
-- [ ] Deploy workflow; set `base`.
+- [ ] Hosting with HTTPS (method to be decided).
 - [ ] Optional: FSRS scheduling behind a setting.
 - **Done when:** the app installs on the iPhone home screen and a drill works in airplane mode.
 

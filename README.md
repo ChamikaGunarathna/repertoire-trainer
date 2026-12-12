@@ -9,20 +9,31 @@ It is a static site with no backend.
 
 ## Requirements
 
-Node.js 24 (see `.nvmrc`).
+Docker with Compose. Node.js is not needed on the host.
 
-## Commands
+## Run
 
 ```bash
-npm install          # install dependencies
-npm run dev          # local dev server
-npm run build        # production build (type-checks first)
-npm run preview      # serve the production build
-npm run typecheck    # tsc --noEmit
-npm test             # vitest run
-npm run test:watch   # vitest in watch mode
-npm run format       # prettier --write .
+docker compose up --build    # dev server: http://localhost:5173
+docker compose down          # stop
 ```
+
+Other devices on your network can open `http://<computer-ip>:5173`, for example to test
+on a phone.
+
+## Development
+
+```bash
+docker compose run --rm dev npm run typecheck       # tsc --noEmit
+docker compose run --rm dev npm test                # vitest run
+docker compose run --rm dev npm run test:watch      # vitest in watch mode
+docker compose run --rm dev npm run build           # production build (type-checks first)
+docker compose run --rm dev npm run format          # prettier --write .
+docker compose run --rm dev npm install <package>   # add a dependency
+```
+
+After pulling changes to the dependencies, run `docker compose down -v` and then
+`docker compose up --build`.
 
 ## Studies
 
