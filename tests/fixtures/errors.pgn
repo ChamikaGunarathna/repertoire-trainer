@@ -1,0 +1,17 @@
+[ChapterName "Illegal side line"]
+
+1. e4 e5 (1... e4) 2. Nf3 *
+
+[ChapterName "Bad start"]
+[FEN "not a position"]
+
+1. e4 *
+
+[ChapterName "Other variant"]
+[Variant "Atomic"]
+
+1. e4 *
+
+[ChapterName "Still loads"]
+
+1. c4 *

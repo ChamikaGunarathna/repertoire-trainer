@@ -1,0 +1,233 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 8px;
+}
+
+#app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+button,
+select {
+  min-height: 44px; /* comfortable touch target */
+  font: inherit;
+}
+
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.mode-toggle {
+  display: flex;
+  flex: 1;
+}
+
+.mode-toggle button {
+  flex: 1;
+}
+
+.mode-toggle button[aria-pressed='true'] {
+  background: light-dark(#36598a, #6f93c4);
+  color: light-dark(#fff, #111);
+}
+
+#open-settings {
+  width: 44px;
+}
+
+.picker {
+  display: flex;
+  flex: 1 0 100%;
+  gap: 8px;
+  min-width: 0;
+}
+
+.picker select {
+  min-width: 0;
+}
+
+.picker select:last-child,
+.picker button {
+  flex: 1;
+}
+
+.panel h1 {
+  margin: 12px 0 4px;
+  font-size: 1.2rem;
+}
+
+.messages {
+  min-height: 9em; /* stops the buttons jumping between messages of different length */
+  margin: 8px 0;
+  line-height: 1.4;
+}
+
+.messages p {
+  margin: 0 0 8px;
+}
+
+.note:not(:empty) {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: light-dark(#eef1f5, #2a2e35);
+}
+
+.feedback {
+  font-weight: 600;
+}
+
+.feedback.correct {
+  color: light-dark(#1d7a35, #6fd98a);
+}
+
+.feedback.wrong {
+  color: light-dark(#b3261e, #ff8a80);
+}
+
+.meta {
+  margin: 8px 0 0;
+  opacity: 0.7;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+}
+
+.controls.wrap {
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.controls button {
+  flex: 1;
+}
+
+.errors {
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border: 2px solid #c33;
+  border-radius: 6px;
+}
+
+.settings {
+  width: min(100vw - 48px, 420px);
+  border: 1px solid #8888;
+  border-radius: 12px;
+}
+
+.settings::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.settings h2 {
+  margin-top: 0;
+}
+
+.settings fieldset {
+  margin: 0 0 12px;
+  border: 1px solid #8888;
+  border-radius: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.row input,
+.row span {
+  flex: 1;
+  min-width: 0;
+}
+
+input[type='text'],
+input[type='password'] {
+  min-height: 44px;
+  font: inherit;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0 4px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+}
+
+.option input {
+  width: 20px;
+  height: 20px;
+}
+
+/*
+ * Wide screens: the board fills the window's height and sits in the middle, with the panel on its
+ * right. In a narrower window the left margin gives way first, so the panel keeps its width.
+ */
+@media (min-width: 900px) {
+  :root {
+    /* 84px: page padding, top bar and a little air. 348px: panel, gap and page padding. */
+    --board-size: min(100vh - 84px, 100vw - 348px);
+  }
+
+  #app {
+    grid-template-columns: minmax(0, 1fr) var(--board-size) minmax(300px, 1fr);
+    grid-template-areas:
+      '. banner .'
+      '. top .'
+      '. board panel';
+    align-items: start;
+    column-gap: 16px;
+    max-width: none;
+  }
+
+  .banner {
+    grid-area: banner;
+  }
+
+  .top-bar {
+    grid-area: top;
+  }
+
+  .mode-toggle {
+    flex: 0 0 180px;
+  }
+
+  .picker {
+    flex: 4 1 300px;
+  }
+
+  .board {
+    grid-area: board;
+  }
+
+  .panel {
+    grid-area: panel;
+    max-width: 440px;
+    font-size: 1.125rem;
+  }
+
+  .panel h1 {
+    margin-top: 0;
+    font-size: 1.35rem;
+  }
+}

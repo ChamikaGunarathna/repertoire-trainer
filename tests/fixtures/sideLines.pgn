@@ -1,0 +1,9 @@
+[ChapterName "White student"]
+[Orientation "white"]
+
+1. e4 (1. d4 d5) e5 (1... c5 2. Nf3 (2. Nc3 Nc6) d6) 2. Nf3 $1 Nc6 *
+
+[ChapterName "Black student"]
+[Orientation "black"]
+
+1. d4 d5 2. c4 c6 *

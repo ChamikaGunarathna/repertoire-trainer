@@ -1,0 +1,143 @@
+.board {
+  position: relative;
+  width: min(100vw - 16px, 70vh, 640px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  --square-light: #ebecd0;
+  --square-dark: #739552;
+}
+
+/* The size is set with the page layout; see main.css. */
+@media (min-width: 900px) {
+  .board {
+    width: var(--board-size);
+  }
+}
+
+.board .ground {
+  width: 100%;
+  height: 100%;
+}
+
+/* Squares and highlights in chess.com's green colours, in place of the library's theme. */
+.board cg-board {
+  background: conic-gradient(
+      var(--square-dark) 25%,
+      var(--square-light) 0 50%,
+      var(--square-dark) 0 75%,
+      var(--square-light) 0
+    )
+    0 0 / 25% 25%;
+}
+
+.board cg-board square.last-move,
+.board cg-board square.selected {
+  background-color: rgb(255 255 51 / 50%);
+}
+
+.board cg-board square.move-dest {
+  background: radial-gradient(rgb(0 0 0 / 18%) 20%, transparent 21%);
+}
+
+.board cg-board square.oc.move-dest {
+  background: radial-gradient(transparent 79%, rgb(0 0 0 / 18%) 80%);
+}
+
+.board cg-board square.move-dest.hover,
+.board cg-board square.move-dest:hover {
+  background: rgb(0 0 0 / 18%);
+}
+
+.board cg-board square.check {
+  background: radial-gradient(ellipse at center, red 0%, #e70000 25%, transparent 89%);
+}
+
+/*
+ * Coordinates: in the corner of their square, above the pieces, in the other square colour. The
+ * library's defaults clip the end file letter and hide the others behind pieces.
+ */
+.board coords {
+  z-index: 3;
+  opacity: 1;
+  color: var(--square-dark); /* for the light squares; the dark ones follow */
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.board coords coord {
+  flex: 1 1 0;
+}
+
+/* The library marks the coordinates with `black` when the board is seen from Black's side. */
+.board coords:not(.black) coord:nth-child(odd),
+.board coords.black coord:nth-child(even) {
+  color: var(--square-light);
+}
+
+.board coords.ranks {
+  top: 0;
+  left: 0;
+}
+
+.board coords.ranks coord {
+  padding: 3px 0 0 3px;
+  transform: none;
+}
+
+.board coords.files {
+  bottom: 0;
+  left: 0;
+  height: auto;
+  text-align: left;
+}
+
+.board coords.files coord {
+  padding: 0 0 3px 4px;
+}
+
+.board .promotion {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 45%);
+}
+
+.board .promotion button {
+  width: 22%;
+  aspect-ratio: 1;
+  padding: 0;
+  margin: 1%;
+  border: 0;
+  border-radius: 8px;
+  background: var(--square-light);
+}
+
+.board .promotion piece {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.board.shake {
+  animation: shake 0.25s;
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board.shake {
+    animation: none;
+  }
+}
