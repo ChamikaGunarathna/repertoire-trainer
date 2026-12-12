@@ -5,6 +5,13 @@
   margin-inline: auto;
 }
 
+/* Leave room for the side panel; see main.css. */
+@media (min-width: 900px) {
+  .board {
+    width: min(100vw - 340px, 70vh, 640px);
+  }
+}
+
 .board .ground {
   width: 100%;
   height: 100%;

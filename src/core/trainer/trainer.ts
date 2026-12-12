@@ -53,6 +53,13 @@ export function positionNote(state: TrainerState): string {
   return node ? node.comment : state.chapter.intro;
 }
 
+/** The ply the current line ends on, which a varied opponent can move away from the main line's. */
+export function lineEndPly(state: TrainerState): number {
+  let node = state.path.at(-1) ?? state.chapter.root[0];
+  while (node?.children[0]) node = node.children[0];
+  return node?.ply ?? 0;
+}
+
 export function boardUci(orig: string, dest: string, promotion?: PromotionRole): string {
   return `${orig}${dest}${promotion ? roleToChar(promotion) : ''}`;
 }

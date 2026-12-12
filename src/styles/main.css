@@ -9,6 +9,8 @@ body {
 }
 
 #app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   max-width: 640px;
   margin-inline: auto;
 }
@@ -28,7 +30,7 @@ select {
 
 .mode-toggle {
   display: flex;
-  flex: 1 0 140px;
+  flex: 1;
 }
 
 .mode-toggle button {
@@ -40,25 +42,23 @@ select {
   color: light-dark(#fff, #111);
 }
 
-.picker {
-  display: flex;
-  flex: 4 1 300px;
-  gap: 8px;
-  min-width: 0;
+#open-settings {
+  width: 44px;
 }
 
-.pool-note {
-  align-items: center;
-  min-height: 44px;
-  margin: 0;
-  opacity: 0.7;
+.picker {
+  display: flex;
+  flex: 1 0 100%;
+  gap: 8px;
+  min-width: 0;
 }
 
 .picker select {
   min-width: 0;
 }
 
-.picker select:last-child {
+.picker select:last-child,
+.picker button {
   flex: 1;
 }
 
@@ -67,37 +67,24 @@ select {
   font-size: 1.2rem;
 }
 
-.panel .meta {
-  margin: 0 0 8px;
-  opacity: 0.7;
-}
-
-.note {
-  min-height: 6em; /* stops the buttons jumping between notes of different length */
-  margin: 0 0 8px;
+.messages {
+  min-height: 9em; /* stops the buttons jumping between messages of different length */
+  margin: 8px 0;
   line-height: 1.4;
 }
 
-.controls {
-  display: flex;
-  gap: 8px;
+.messages p {
+  margin: 0 0 8px;
 }
 
-.controls button {
-  flex: 1;
-}
-
-.errors {
-  margin-bottom: 8px;
-  padding: 8px 12px;
-  border: 2px solid #c33;
-  border-radius: 6px;
+.note:not(:empty) {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: light-dark(#eef1f5, #2a2e35);
 }
 
 .feedback {
-  margin: 0 0 8px;
   font-weight: 600;
-  line-height: 1.4;
 }
 
 .feedback.correct {
@@ -106,4 +93,105 @@ select {
 
 .feedback.wrong {
   color: light-dark(#b3261e, #ff8a80);
+}
+
+.meta {
+  margin: 8px 0 0;
+  opacity: 0.7;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+}
+
+.controls.wrap {
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.controls button {
+  flex: 1;
+}
+
+.errors {
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border: 2px solid #c33;
+  border-radius: 6px;
+}
+
+.settings {
+  width: min(100vw - 48px, 420px);
+  border: 1px solid #8888;
+  border-radius: 12px;
+}
+
+.settings::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.settings h2 {
+  margin-top: 0;
+}
+
+.settings fieldset {
+  margin: 0 0 12px;
+  border: 1px solid #8888;
+  border-radius: 8px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+}
+
+.option input {
+  width: 20px;
+  height: 20px;
+}
+
+/* Wide screens: the panel moves to the right of the board. */
+@media (min-width: 900px) {
+  #app {
+    grid-template-columns: auto minmax(300px, 380px);
+    grid-template-areas:
+      'banner banner'
+      'top top'
+      'board panel';
+    justify-content: center;
+    align-items: start;
+    column-gap: 16px;
+    max-width: none;
+  }
+
+  .banner {
+    grid-area: banner;
+  }
+
+  .top-bar {
+    grid-area: top;
+  }
+
+  .mode-toggle {
+    flex: 0 0 180px;
+  }
+
+  .picker {
+    flex: 4 1 300px;
+  }
+
+  .board {
+    grid-area: board;
+  }
+
+  .panel {
+    grid-area: panel;
+  }
+
+  .panel h1 {
+    margin-top: 0;
+  }
 }

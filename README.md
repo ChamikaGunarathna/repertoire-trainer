@@ -5,14 +5,19 @@ them, either as guided lessons (Learn mode) or with the notes hidden (Drill mode
 
 It is a static site with no backend.
 
-> Status: early development. Learn and Drill modes work; stats and settings are not built yet.
+> Status: early development. Loading studies straight from Lichess is not built yet.
 
 ## Using it
 
 - **Learn**: pick a chapter from the lists. Notes are shown. Next goes to the following chapter.
-- **Drill**: a random chapter with its name and notes hidden. Next picks another one.
+- **Drill**: a random chapter with its name and notes hidden. Chapters you got wrong, or have not
+  run for a while, come up more often. Next picks another one.
 - **Hint** reveals more each time. In Drill: the piece to move, then the note, then an arrow.
+- **Settings** (⚙): choose the drill pool (studies and side), let the opponent play side lines,
+  reset progress, and export or import a backup.
 - Keyboard: `Space` start or continue, `H` hint, `R` retry, `N` next.
+
+Progress is kept in the browser, separately for each browser and address. Use a backup to move it.
 
 ## Requirements
 

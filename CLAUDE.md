@@ -80,7 +80,10 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
 │   │   ├── app.ts               # layout, owns timers (opponent delay, takeback delay)
 │   │   ├── panel.ts             # notes, feedback, buttons
 │   │   ├── keyboard.ts          # shortcuts: H, N, R, Space
-│   │   └── settings.ts          # pool filters, mode, backup/restore
+│   │   ├── topBar.ts            # mode toggle, chapter list, pool
+│   │   ├── settings.ts          # settings form: pool filters, backup/restore
+│   │   ├── settingsDialog.ts    # settings dialog and its actions
+│   │   └── session.ts           # saved settings and stats while the app runs
 │   ├── storage/
 │   │   └── store.ts             # the ONLY module that touches localStorage
 │   ├── lichess/
@@ -101,6 +104,8 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
     ├── pickChapter.test.ts
     ├── stats.test.ts
     ├── view.test.ts
+    ├── hints.test.ts
+    ├── store.test.ts
     └── data.test.ts             # every bundled PGN loads and is valid
 ```
 

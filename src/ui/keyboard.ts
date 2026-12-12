@@ -8,7 +8,7 @@ export interface Commands {
 
 /**
  * H hint, N next, R retry, Space start or continue. Commands that do not fit the current phase
- * do nothing. `isBusy` keeps keys from acting behind an open promotion picker.
+ * do nothing. `isBusy` keeps keys from acting behind an open promotion picker or settings.
  */
 export function listenForShortcuts(commands: Commands, isBusy: () => boolean): void {
   document.addEventListener('keydown', (event) => {

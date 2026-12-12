@@ -76,3 +76,47 @@ export type Action =
   | { readonly type: 'takeback' }
   | { readonly type: 'hint' }
   | { readonly type: 'restart' };
+
+export type SideFilter = Color | 'both';
+
+export interface Settings {
+  readonly mode: Mode;
+  readonly poolStudyIds: readonly string[]; // studies that Drill mode picks from
+  readonly side: SideFilter; // filters the pool by student side
+  readonly opponentVaries: boolean;
+}
+
+export type RunResult = 'clean' | 'hints' | 'mistakes';
+
+export interface ChapterStats {
+  readonly runs: number;
+  readonly cleanRuns: number;
+  readonly lastRunAt: number; // ms since epoch
+  readonly recent: readonly RunResult[]; // newest last
+}
+
+export type Stats = Readonly<Record<string, ChapterStats>>;
+
+export interface LichessStudy {
+  readonly id: string;
+  readonly title: string;
+  readonly pgn: string;
+  readonly fetchedAt: number;
+}
+
+export interface SavedData {
+  readonly version: 1;
+  readonly settings: Settings;
+  readonly stats: Stats;
+  readonly lichess: { readonly studies: readonly LichessStudy[]; readonly token?: string };
+}
+
+export interface Store {
+  load(): SavedData;
+  /** False when the browser would not keep the data. It is then held until the page closes. */
+  save(data: SavedData): boolean;
+  /** The backup file's text. It never contains the Lichess token. */
+  toBackup(data: SavedData): string;
+  /** Undefined when the text is not a backup from this app. */
+  parseBackup(text: string): SavedData | undefined;
+}

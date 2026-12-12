@@ -1,28 +1,36 @@
 import { createBoard } from '../board/board';
 import { OPPONENT_DELAY_MS, RECENT_CHAPTERS_EXCLUDED, TAKEBACK_DELAY_MS } from '../config';
-import { pickChapter } from '../core/scheduler/pickChapter';
+import { pickChapter, poolChapters } from '../core/scheduler/pickChapter';
 import { boardUci, createTrainer, reduce } from '../core/trainer/trainer';
 import { boardView, panelView } from '../core/trainer/view';
-import type { Action, Chapter, LoadError, Mode, Study, TrainerState } from '../core/types';
+import type { Action, Chapter, LoadError, Mode, Store, Study, TrainerState } from '../core/types';
 import { h } from './dom';
 import { listenForShortcuts } from './keyboard';
 import { renderErrors, renderPanel } from './panel';
-import { renderTopBar } from './settings';
+import { createSession } from './session';
+import { createSettingsDialog } from './settingsDialog';
+import { renderTopBar } from './topBar';
+
+export interface AppDependencies {
+  readonly studies: readonly Study[];
+  readonly errors: readonly LoadError[];
+  readonly rng: () => number;
+  readonly store: Store;
+}
 
 export function startApp(
   root: HTMLElement,
-  studies: readonly Study[],
-  errors: readonly LoadError[],
-  rng: () => number,
+  { studies, errors, rng, store }: AppDependencies,
 ): void {
-  const banner = h('div');
+  const banner = h('div', { class: 'banner' });
   const topBar = h('header', { class: 'top-bar' });
   const boardElement = h('div', { class: 'board' });
   const panel = h('section', { class: 'panel' });
-  root.replaceChildren(banner, topBar, boardElement, panel);
-
   const chapters = studies.flatMap((study) => study.chapters);
-  let mode: Mode = 'learn';
+  const session = createSession(store);
+  const settingsDialog = createSettingsDialog(session, store, studies, () => settingsChanged());
+  root.replaceChildren(banner, topBar, boardElement, panel, settingsDialog.element);
+
   let trainer: TrainerState | undefined;
   let lastKeys: readonly string[] = [];
   let timer: number | undefined;
@@ -32,19 +40,35 @@ export function startApp(
     dispatch({ type: 'studentMove', uci: boardUci(orig, dest, promotion) }),
   );
 
+  const mode = (): Mode => session.data().settings.mode;
+
+  const start = (chapter: Chapter): TrainerState => {
+    const { opponentVaries } = session.data().settings;
+    // Side lines for the opponent belong to Drill; a lesson follows the main line.
+    return createTrainer(chapter, mode(), {
+      opponentVaries: opponentVaries && mode() === 'drill',
+    });
+  };
+
   const open = (chapter: Chapter | undefined): void => {
-    if (!chapter) return;
     window.clearTimeout(timer);
-    lastKeys = [...lastKeys, chapter.key].slice(-RECENT_CHAPTERS_EXCLUDED);
-    trainer = createTrainer(chapter, mode, { opponentVaries: false });
+    if (chapter) lastKeys = [...lastKeys, chapter.key].slice(-RECENT_CHAPTERS_EXCLUDED);
+    trainer = chapter && start(chapter);
     render();
+  };
+
+  const randomChapter = (): Chapter | undefined => {
+    const { settings, stats } = session.data();
+    return pickChapter(poolChapters(studies, settings), stats, Date.now(), rng, lastKeys);
   };
 
   const dispatch = (action: Action): void => {
     if (!trainer) return;
-    const next = reduce(trainer, action);
-    if (next !== trainer) {
+    const previous = trainer;
+    const next = reduce(previous, action);
+    if (next !== previous) {
       trainer = next;
+      if (next.phase === 'done' && previous.phase !== 'done') session.recordFinishedRun(next);
       schedule(next);
     }
     // Render even without a change: a rejected move has to be put back on the board.
@@ -66,18 +90,27 @@ export function startApp(
     }
   };
 
-  // Learn mode goes through the chapters in order; Drill mode picks at random.
+  // Learn mode goes through the chapters in order; Drill mode picks by weight.
   const next = (): void => {
-    if (!trainer) return;
-    const following = chapters[(chapters.indexOf(trainer.chapter) + 1) % chapters.length];
-    open(mode === 'drill' ? pickChapter(chapters, rng, lastKeys) : following);
+    if (mode() === 'drill') return open(randomChapter());
+    const current = trainer ? chapters.indexOf(trainer.chapter) : -1;
+    open(chapters[(current + 1) % chapters.length]);
   };
 
   const setMode = (chosen: Mode): void => {
-    if (chosen === mode) return;
-    mode = chosen;
+    if (chosen === mode()) return;
+    session.update((data) => ({ ...data, settings: { ...data.settings, mode: chosen } }));
     // Drilling the chapter on screen would be no test, so Drill starts with a new one.
-    open(chosen === 'drill' ? pickChapter(chapters, rng, lastKeys) : trainer?.chapter);
+    open(chosen === 'drill' ? randomChapter() : (trainer?.chapter ?? chapters[0]));
+  };
+
+  // An imported backup can change the mode; a new pool can fill an empty one.
+  const settingsChanged = (): void => {
+    if (!trainer || trainer.mode !== mode()) {
+      open(mode() === 'drill' ? randomChapter() : (trainer?.chapter ?? chapters[0]));
+    } else {
+      render();
+    }
   };
 
   const commands = {
@@ -88,37 +121,53 @@ export function startApp(
     hint: () => {
       if (trainer && panelView(trainer).canHint) dispatch({ type: 'hint' });
     },
-    retry: () => dispatch({ type: 'restart' }),
+    // A fresh trainer rather than a restart, so that changed settings apply.
+    retry: () => {
+      if (!trainer) return;
+      window.clearTimeout(timer);
+      trainer = start(trainer.chapter);
+      render();
+    },
     next,
   };
 
-  const render = (): void => {
-    // Re-rendering replaces the controls, so put focus back for keyboard users.
-    const focused = document.activeElement?.id;
+  const renderBanner = (): void => {
     const showErrors = errors.length > 0 && !errorsDismissed;
-    banner.replaceChildren(...(showErrors ? [renderErrors(errors, dismissErrors)] : []));
-    if (!trainer) {
-      panel.replaceChildren(h('p', {}, 'No chapter to show.'));
-      return;
-    }
+    banner.replaceChildren(
+      ...(session.persistent()
+        ? []
+        : [h('p', { class: 'errors' }, "Your browser is not saving: progress won't be kept.")]),
+      ...(showErrors ? [renderErrors(errors, dismissErrors)] : []),
+    );
+  };
 
-    const { chapter } = trainer;
-    const studyIndex = studies.findIndex((study) => study.id === chapter.studyId);
+  const renderHeader = (): void => {
+    const chapter = trainer?.chapter;
+    const studyIndex = Math.max(
+      0,
+      studies.findIndex((study) => study.id === chapter?.studyId),
+    );
+    const poolSize = poolChapters(studies, session.data().settings).length;
     topBar.replaceChildren(
       ...renderTopBar({
-        mode,
+        mode: mode(),
         studies,
         studyIndex,
-        chapterIndex: studies[studyIndex]?.chapters.indexOf(chapter) ?? 0,
+        chapterIndex: chapter ? (studies[studyIndex]?.chapters.indexOf(chapter) ?? 0) : 0,
+        poolLabel: `Drill pool: ${poolSize} chapters`,
         onMode: setMode,
+        onSettings: settingsDialog.open,
         onStudy: (index) => open(studies[index]?.chapters[0]),
         onChapter: (index) => open(studies[studyIndex]?.chapters[index]),
       }),
     );
+  };
+
+  const renderTrainer = (state: TrainerState): void => {
     panel.replaceChildren(
       ...renderPanel({
-        state: trainer,
-        canContinue: waitsForContinue(trainer),
+        state,
+        canContinue: waitsForContinue(state),
         onStart: commands.start,
         onContinue: commands.continue,
         onHint: commands.hint,
@@ -126,10 +175,19 @@ export function startApp(
         onNext: commands.next,
       }),
     );
-    panel.dataset['plies'] = String(trainer.path.length);
-    panel.dataset['phase'] = trainer.phase;
-    boardElement.classList.toggle('shake', trainer.phase === 'wrong');
-    board.render(boardView(trainer));
+    panel.dataset['plies'] = String(state.path.length);
+    panel.dataset['phase'] = state.phase;
+    boardElement.classList.toggle('shake', state.phase === 'wrong');
+    board.render(boardView(state));
+  };
+
+  const render = (): void => {
+    // Re-rendering replaces the controls, so put focus back for keyboard users.
+    const focused = document.activeElement?.id;
+    renderBanner();
+    renderHeader();
+    if (trainer) renderTrainer(trainer);
+    else panel.replaceChildren(h('p', {}, 'No chapter matches your drill settings.'));
     if (focused) document.getElementById(focused)?.focus();
   };
 
@@ -138,7 +196,6 @@ export function startApp(
     render();
   };
 
-  listenForShortcuts(commands, () => board.isPicking());
-  open(chapters[0]);
-  if (!trainer) render();
+  listenForShortcuts(commands, () => board.isPicking() || settingsDialog.element.open);
+  open(mode() === 'drill' ? randomChapter() : chapters[0]);
 }

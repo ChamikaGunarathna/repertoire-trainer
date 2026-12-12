@@ -1,68 +1,113 @@
-import type { Mode, Study } from '../core/types';
-import { h, releaseAfterClick } from './dom';
+import type { Settings, SideFilter, Study } from '../core/types';
+import { h } from './dom';
 
-export interface TopBarProps {
-  readonly mode: Mode;
+export interface SettingsProps {
+  readonly settings: Settings;
   readonly studies: readonly Study[];
-  readonly studyIndex: number;
-  readonly chapterIndex: number;
-  readonly onMode: (mode: Mode) => void;
-  readonly onStudy: (index: number) => void;
-  readonly onChapter: (index: number) => void;
+  readonly poolSize: number;
+  readonly progress: string;
+  readonly message: string; // outcome of the last backup action
+  readonly onChange: (change: Partial<Settings>) => void;
+  readonly onReset: () => void;
+  readonly onExport: () => void;
+  readonly onImport: (file: File) => void;
+  readonly onClose: () => void;
 }
 
-/** Mode toggle, plus the chapter list in Learn mode. Drill mode must not name the chapter. */
-export function renderTopBar(props: TopBarProps): HTMLElement[] {
-  const modeButton = (mode: Mode, label: string): HTMLButtonElement =>
-    h(
-      'button',
-      {
-        id: `mode-${mode}`,
-        type: 'button',
-        'aria-pressed': String(props.mode === mode),
-        onclick: releaseAfterClick(() => props.onMode(mode)),
-      },
-      label,
-    );
+const SIDES: ReadonlyArray<readonly [SideFilter, string]> = [
+  ['both', 'Both'],
+  ['white', 'White'],
+  ['black', 'Black'],
+];
+
+export function renderSettings(props: SettingsProps): HTMLElement[] {
+  const { settings } = props;
+  const file = h('input', {
+    type: 'file',
+    accept: '.json,application/json',
+    hidden: true,
+    onchange: () => {
+      const chosen = file.files?.[0];
+      if (chosen) props.onImport(chosen);
+    },
+  });
+  const button = (id: string, label: string, onClick: () => void): HTMLButtonElement =>
+    h('button', { id, type: 'button', onclick: onClick }, label);
 
   return [
-    h('div', { class: 'mode-toggle' }, modeButton('learn', 'Learn'), modeButton('drill', 'Drill')),
-    props.mode === 'learn'
-      ? renderChapterList(props)
-      : h('p', { class: 'picker pool-note' }, 'Random chapter from all studies'),
+    h('h2', {}, 'Settings'),
+    h(
+      'fieldset',
+      {},
+      h('legend', {}, 'Studies in the drill pool'),
+      ...props.studies.map((study) => studyBox(props, study)),
+    ),
+    h(
+      'fieldset',
+      {},
+      h('legend', {}, 'Drill the chapters where you play'),
+      ...SIDES.map(([side, label]) =>
+        check(`side-${side}`, label, 'radio', settings.side === side, () =>
+          props.onChange({ side }),
+        ),
+      ),
+    ),
+    h(
+      'p',
+      { role: 'status' },
+      props.poolSize
+        ? `${props.poolSize} chapters in the drill pool.`
+        : 'No chapter matches. Choose another study or side.',
+    ),
+    check(
+      'varies',
+      'Opponent may play side lines (Drill)',
+      'checkbox',
+      settings.opponentVaries,
+      (opponentVaries) => props.onChange({ opponentVaries }),
+    ),
+    h('p', {}, props.progress),
+    h(
+      'div',
+      { class: 'controls wrap' },
+      button('export', 'Export backup', props.onExport),
+      button('import', 'Import backup', () => file.click()),
+      button('reset', 'Reset progress', props.onReset),
+    ),
+    file,
+    ...(props.message ? [h('p', { role: 'status' }, props.message)] : []),
+    h('div', { class: 'controls' }, button('close-settings', 'Close', props.onClose)),
   ];
 }
 
-function renderChapterList(props: TopBarProps): HTMLElement {
-  const study = props.studies[props.studyIndex];
-  return h(
-    'div',
-    { class: 'picker' },
-    select(
-      'study',
-      props.studies.map((item) => item.title),
-      props.studyIndex,
-      props.onStudy,
-    ),
-    select(
-      'chapter',
-      study?.chapters.map((chapter) => chapter.name) ?? [],
-      props.chapterIndex,
-      props.onChapter,
-    ),
+function studyBox(props: SettingsProps, study: Study): HTMLElement {
+  const { poolStudyIds } = props.settings;
+  return check(
+    `pool-${study.id}`,
+    `${study.title} (${study.chapters.length})`,
+    'checkbox',
+    poolStudyIds.includes(study.id),
+    (checked) =>
+      props.onChange({
+        poolStudyIds: checked
+          ? [...poolStudyIds, study.id]
+          : poolStudyIds.filter((id) => id !== study.id),
+      }),
   );
 }
 
-function select(
+function check(
   id: string,
-  labels: readonly string[],
-  selected: number,
-  onPick: (index: number) => void,
-): HTMLSelectElement {
-  const element = h(
-    'select',
-    { id, 'aria-label': id, onchange: () => onPick(element.selectedIndex) },
-    ...labels.map((label, index) => h('option', { selected: index === selected }, label)),
-  );
-  return element;
+  label: string,
+  type: 'checkbox' | 'radio',
+  checked: boolean,
+  onChange: (checked: boolean) => void,
+): HTMLElement {
+  const input = h('input', {
+    id,
+    type,
+    checked,
+    onchange: () => onChange(input.checked),
+  });
+  return h('label', { class: 'option' }, input, label);
 }

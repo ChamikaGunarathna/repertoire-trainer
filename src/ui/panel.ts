@@ -1,3 +1,4 @@
+import { lineEndPly } from '../core/trainer/trainer';
 import { panelView } from '../core/trainer/view';
 import type { LoadError, TrainerState } from '../core/types';
 import { h, releaseAfterClick } from './dom';
@@ -25,18 +26,23 @@ export function renderPanel(props: PanelProps): HTMLElement[] {
   ): HTMLButtonElement =>
     h('button', { id, type: 'button', disabled, onclick: releaseAfterClick(onClick) }, label);
 
-  const elements: HTMLElement[] = [
-    ...(view.title === undefined ? [] : [h('h1', {}, view.title)]),
-    h('p', { class: 'meta' }, `You play ${side} · ${progress(state)}`),
-  ];
-  if (feedback) {
-    const tone = feedback.kind === 'correct' ? 'correct' : 'wrong';
-    elements.push(h('p', { class: `feedback ${tone}`, role: 'status' }, feedback.text));
-  }
-  elements.push(h('p', { class: 'note' }, view.note));
-  if (phase === 'done') elements.push(h('p', { class: 'result' }, result(state)));
+  // One box of fixed minimum height, so the buttons stay put as messages change.
+  const messages = h(
+    'div',
+    { class: 'messages' },
+    feedback !== null &&
+      h(
+        'p',
+        { class: `feedback ${feedback.kind === 'correct' ? 'correct' : 'wrong'}`, role: 'status' },
+        feedback.text,
+      ),
+    h('p', { class: 'note' }, view.note),
+    phase === 'done' && h('p', { class: 'result' }, result(state)),
+  );
 
-  elements.push(
+  return [
+    ...(view.title === undefined ? [] : [h('h1', {}, view.title)]),
+    messages,
     h(
       'div',
       { class: 'controls' },
@@ -46,8 +52,8 @@ export function renderPanel(props: PanelProps): HTMLElement[] {
       button('retry', 'Retry', props.onRetry),
       button('next', 'Next', props.onNext),
     ),
-  );
-  return elements;
+    h('p', { class: 'meta' }, `You play ${side} · ${progress(state)}`),
+  ];
 }
 
 export function renderErrors(errors: readonly LoadError[], onDismiss: () => void): HTMLElement {
@@ -65,12 +71,10 @@ export function renderErrors(errors: readonly LoadError[], onDismiss: () => void
 }
 
 function progress(state: TrainerState): string {
-  let last = state.chapter.root[0];
-  while (last?.children[0]) last = last.children[0];
   const moveNumber = (ply: number): number => Math.ceil(ply / 2);
   const current = moveNumber(state.path.at(-1)?.ply ?? 0);
   const mistakes = state.mistakes ? ` · ${count(state.mistakes, 'mistake')}` : '';
-  return `Move ${current} of ${moveNumber(last?.ply ?? 0)}${mistakes}`;
+  return `Move ${current} of ${moveNumber(lineEndPly(state))}${mistakes}`;
 }
 
 function result(state: TrainerState): string {

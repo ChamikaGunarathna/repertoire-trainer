@@ -501,9 +501,9 @@ Each milestone ends with `docker compose run --rm dev sh -c 'npm run typecheck &
 - **Done when:** a Drill run shows no notes or name until hints or the end, and each hint level shows the right thing on the board.
 
 ### M4: Stats, weighted picking, settings
-- [ ] `stats.ts` and weighted `pickChapter` per §8, with tests.
-- [ ] `storage/store.ts` per §9; settings screen (pool studies, side filter, opponent varies, reset stats, export/import).
-- [ ] Mobile and desktop layouts per §10.
+- [x] `stats.ts` and weighted `pickChapter` per §8, with tests.
+- [x] `storage/store.ts` per §9; settings screen (pool studies, side filter, opponent varies, reset stats, export/import).
+- [x] Mobile and desktop layouts per §10.
 - **Done when:** progress survives a reload, chapters with recent mistakes visibly come up more often, and a backup can be exported and imported.
 
 ### M5: Load studies from Lichess

@@ -27,3 +27,17 @@ export function releaseAfterClick(action: () => void): EventListener {
     action();
   };
 }
+
+export function select(
+  id: string,
+  labels: readonly string[],
+  selected: number,
+  onPick: (index: number) => void,
+): HTMLSelectElement {
+  const element = h(
+    'select',
+    { id, 'aria-label': id, onchange: () => onPick(element.selectedIndex) },
+    ...labels.map((label, index) => h('option', { selected: index === selected }, label)),
+  );
+  return element;
+}

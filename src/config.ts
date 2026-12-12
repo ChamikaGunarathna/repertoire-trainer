@@ -4,3 +4,11 @@ export const TAKEBACK_DELAY_MS = 600;
 // A chapter just played is not picked again, unless the pool is too small to skip it.
 export const RECENT_CHAPTERS_EXCLUDED = 2;
 export const EXCLUDE_RECENT_ABOVE_POOL_SIZE = 3;
+
+// Chapter weights for the random pick (technical plan §8).
+export const UNSEEN_WEIGHT = 4;
+export const MISTAKE_WEIGHT = 2;
+export const HINT_WEIGHT = 1;
+export const STALENESS_STEP_DAYS = 3;
+export const MAX_STALENESS = 3;
+export const RECENT_RESULTS_KEPT = 5;

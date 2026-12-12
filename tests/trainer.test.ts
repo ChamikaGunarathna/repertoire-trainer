@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { loadStudy } from '../src/core/pgn/loadStudy';
-import { boardUci, createTrainer, positionNote, reduce } from '../src/core/trainer/trainer';
+import {
+  boardUci,
+  createTrainer,
+  lineEndPly,
+  positionNote,
+  reduce,
+} from '../src/core/trainer/trainer';
 import type { Action, TrainerState } from '../src/core/types';
 import { mulberry32 } from '../src/core/util/rng';
 import pgn from './fixtures/trainer.pgn?raw';
@@ -113,6 +119,11 @@ describe('trainer', () => {
     };
     expect(firstMoves(false)).toEqual(new Set(['e4']));
     expect(firstMoves(true)).toEqual(new Set(['e4', 'd4', 'c4']));
+  });
+
+  it('measures the line actually being played', () => {
+    expect(lineEndPly(start(varied, true))).toBe(2);
+    expect(lineEndPly(start(white))).toBe(3);
   });
 
   it('restarts the same chapter', () => {
