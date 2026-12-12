@@ -107,7 +107,9 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
 │   │       └── opening-traps-guided.pgn
 │   └── styles/
 │       ├── main.css
-│       └── board.css
+│       ├── board.css
+│       ├── pieces.css
+│       └── pieces/              # piece drawings (SVG)
 └── tests/
     ├── fixtures/                # small hand-written PGNs for edge cases
     ├── loadStudy.test.ts
@@ -149,7 +151,7 @@ core    -> chessops only
 ## Libraries
 
 - Chess rules, SAN, FEN and PGN: **chessops** only (`chessops/pgn`, `chessops/san`, `chessops/chess`, `chessops/fen`, `chessops/compat`). Don't add chess.js or another chess library.
-- Board: **@lichess-org/chessground** (plus its CSS from `@lichess-org/chessground/assets/`).
+- Board: **@lichess-org/chessground** (plus its base CSS from `@lichess-org/chessground/assets/`; colours and pieces are our own, in `src/styles/`).
 - UI: vanilla TypeScript with the small `h()` helper. No UI framework unless the owner agrees.
 - Tests: Vitest. Formatting: Prettier.
 - **Ask before adding any dependency**, and say why it's needed.
