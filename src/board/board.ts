@@ -2,7 +2,6 @@ import { Chessground } from '@lichess-org/chessground';
 import type { Config } from '@lichess-org/chessground/config';
 import type { Key } from '@lichess-org/chessground/types';
 import '@lichess-org/chessground/assets/chessground.base.css';
-import '@lichess-org/chessground/assets/chessground.brown.css';
 import '@lichess-org/chessground/assets/chessground.cburnett.css';
 import '../styles/board.css';
 import type { BoardView } from '../core/trainer/view';

@@ -65,7 +65,6 @@ import type { Config } from '@lichess-org/chessground/config';
 import type { Key } from '@lichess-org/chessground/types';
 import type { DrawShape } from '@lichess-org/chessground/draw';
 import '@lichess-org/chessground/assets/chessground.base.css';
-import '@lichess-org/chessground/assets/chessground.brown.css';
 import '@lichess-org/chessground/assets/chessground.cburnett.css';
 
 import { parsePgn, startingPosition, parseComment } from 'chessops/pgn';
@@ -306,6 +305,7 @@ interface ViewShape { orig: string; dest?: string; brush: 'green' | 'red' | 'yel
 - **Wrong move**: while the phase is `wrong`, render `viewFen(state)` (the piece stays on the wrong square), with a red circle on that square and a light shake on the board container (CSS class). After `TAKEBACK_DELAY_MS` (600 ms) the UI dispatches `takeback` and the piece goes back.
 - **Promotion** (`board/promotion.ts`): when a pawn reaches the last rank, show a small Q/N/R/B picker over the board before calling `onMove`. Don't auto-queen: the Lasker Trap chapter needs ...fxg1=N+, and ...fxg1=Q is a known wrong move with its own note.
 - **Size**: the board container needs an explicit size. Use a square box with `aspect-ratio: 1`; at 900px and wider its side is the smaller of the window's height and its width less the panel (`styles/main.css`). Call `cg.redrawAll()` on window resize or orientation change if the board doesn't follow.
+- **Colours**: squares and highlights are chess.com's green theme, with each coordinate in the other square colour (`styles/board.css`); the library's brown theme is not used (owner decision, 2026-12-12).
 
 ---
 
