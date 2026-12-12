@@ -11,6 +11,7 @@ A private web app that drills opening lines and traps stored as Lichess-style st
 **Must have**
 - Load bundled PGN studies (Caro-Kann 23 chapters, Slav 22, Opening Traps 24).
 - Add further studies from a PGN file in Settings; the file is stored in `src/data/studies/`.
+- The repository is public and GPL-3.0-or-later. Study files are git-ignored and stay on the owner's computer (owner decision, 2026-12-13).
 - **Learn mode**: play a chapter with notes shown, like a Lichess interactive lesson.
 - **Drill mode**: a random chapter from the chosen pool, notes hidden, chapter name hidden until the end.
 - The opponent's moves play automatically. A wrong student move flashes red and is taken back; the student must find the right move.
@@ -455,7 +456,7 @@ Desktop browsers. One page, no routing.
   - `opponentVaries` with a seeded RNG.
 - `pickChapter.test.ts`: unseen chapters come first, the last 2 aren't repeated, weights follow `config.ts`, results are deterministic with a seed.
 - `stats.test.ts`: run result classification, `recent` capped at 5, key stability.
-- `data.test.ts`: the three original studies load with 0 errors. Chapter counts: Caro-Kann 23, Slav 22, Opening Traps 24. Every original chapter has at least one move. Added files need only one chapter with moves.
+- `data.test.ts`: the three original studies, where their files are present, load with 0 errors. Chapter counts: Caro-Kann 23, Slav 22, Opening Traps 24. Every original chapter has at least one move. Added files need only one chapter with moves.
 - `studyFiles.test.ts`: safe file names, default side, and writing a study file without ever replacing one.
 
 **Manual QA per milestone**: desktop Chrome.

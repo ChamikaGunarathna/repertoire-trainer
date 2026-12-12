@@ -61,7 +61,7 @@ export function renderSettings(props: SettingsProps): HTMLElement[] {
       'p',
       { role: 'status' },
       props.poolSize
-        ? `${props.poolSize} chapters in the drill pool.`
+        ? `${props.poolSize} ${props.poolSize === 1 ? 'chapter' : 'chapters'} in the drill pool.`
         : 'No chapter matches. Choose another study or side.',
     ),
     check(

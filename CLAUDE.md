@@ -4,7 +4,7 @@ Instructions for Claude Code when working in this repository.
 
 ## What this project is
 
-A private, browser-based chess **pattern trainer**. It loads Lichess-style study PGNs (one line per chapter, comments with notes, arrows, side lines) and drills them:
+A personal, browser-based chess **pattern trainer**. It loads Lichess-style study PGNs (one line per chapter, comments with notes, arrows, side lines) and drills them:
 
 - **Learn mode**: like a Lichess interactive lesson, with notes shown.
 - **Drill mode**: a random chapter is played with notes hidden, like a real game. A wrong move flashes red and is taken back; the user must find the right move. A Hint button reveals help step by step.
@@ -43,8 +43,10 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
 .
 ├── CLAUDE.md
 ├── README.md
+├── LICENSE                      # GPL-3.0
 ├── docs/
-│   └── technical_plan.md
+│   ├── technical_plan.md
+│   └── screenshots/             # used by the README; demo content only
 ├── Dockerfile                   # dev container
 ├── compose.yaml                 # one service: dev
 ├── .dockerignore
@@ -99,7 +101,7 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
 │   ├── lichess/
 │   │   └── api.ts               # the ONLY module that makes network requests (milestone 5)
 │   ├── data/
-│   │   └── studies/
+│   │   └── studies/             # .pgn files are git-ignored
 │   │       ├── index.ts         # every .pgn file here, plus ids of the originals
 │   │       ├── saveStudyFile.ts # asks the dev server to write a new study file
 │   │       ├── caro-kann-repertoire.pgn
@@ -158,6 +160,7 @@ core    -> chessops only
 
 ## Data rules
 
+- **Never commit study files.** The repository is public and the `.pgn` files in `src/data/studies/` are git-ignored (owner decision, 2026-12-13). Don't force-add them, quote their notes, or show them in screenshots.
 - The PGN files in `src/data/studies/` are the owner's content. **Never change moves, side lines or comments in them**, and don't reformat them.
 - If a PGN fails to load, report the chapter name and move path. Don't "fix" the file yourself.
 - Every `.pgn` file in `src/data/studies/` is a study. The owner adds files with **Add PGN file** in Settings or copies them in; no code change is needed. `tests/data.test.ts` must still pass.
@@ -198,4 +201,5 @@ core    -> chessops only
 
 ## Licence
 
-chessground and chessops are GPL-3.0-or-later, so this app is too. Keep the repo private, or add a GPL-3.0 `LICENSE` file before making it public.
+The repository is public and licensed GPL-3.0-or-later (`LICENSE`), as chessground and chessops
+require. Only add dependencies and assets that are compatible with it.
