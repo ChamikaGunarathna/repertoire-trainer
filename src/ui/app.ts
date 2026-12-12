@@ -10,6 +10,7 @@ import type {
   LoadError,
   Mode,
   Store,
+  StudyFileSaver,
   StudySource,
   TrainerState,
 } from '../core/types';
@@ -26,10 +27,16 @@ export interface AppDependencies {
   readonly rng: () => number;
   readonly store: Store;
   readonly source: StudySource;
+  readonly saver: StudyFileSaver;
 }
 
-export function startApp(root: HTMLElement, dependencies: AppDependencies): void {
-  const { bundled, rng, store, source } = dependencies;
+export interface App {
+  /** Takes the studies folder's content again. */
+  setBundled(results: readonly LoadResult[]): void;
+}
+
+export function startApp(root: HTMLElement, dependencies: AppDependencies): App {
+  const { bundled, rng, store, source, saver } = dependencies;
   const banner = h('div', { class: 'banner' });
   const topBar = h('header', { class: 'top-bar' });
   const boardElement = h('div', { class: 'board' });
@@ -40,6 +47,7 @@ export function startApp(root: HTMLElement, dependencies: AppDependencies): void
     session,
     store,
     source,
+    saver,
     library,
     onChange: () => settingsChanged(),
   });
@@ -221,4 +229,12 @@ export function startApp(root: HTMLElement, dependencies: AppDependencies): void
 
   listenForShortcuts(commands, () => board.isPicking() || settingsDialog.element.open);
   open(mode() === 'drill' ? randomChapter() : allChapters()[0]);
+
+  return {
+    setBundled(results) {
+      library.setBundled(results);
+      settingsChanged();
+      settingsDialog.refresh();
+    },
+  };
 }

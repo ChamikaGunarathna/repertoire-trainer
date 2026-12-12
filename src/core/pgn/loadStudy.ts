@@ -11,7 +11,7 @@ import {
 } from 'chessops/pgn';
 import { parseSan } from 'chessops/san';
 import { chapterKey } from '../stats/stats';
-import type { Chapter, LoadError, MoveNode, Study } from '../types';
+import type { Chapter, Color, LoadError, MoveNode, Study } from '../types';
 import { readComments } from './comments';
 
 export interface LoadResult {
@@ -21,12 +21,18 @@ export interface LoadResult {
 
 type ReportIllegal = (path: string, san: string, played: readonly string[]) => void;
 
-export function loadStudy(id: string, title: string, pgnText: string): LoadResult {
+export function loadStudy(
+  id: string,
+  title: string,
+  pgnText: string,
+  // The student side of chapters that have no Orientation tag.
+  defaultSide: Color = 'white',
+): LoadResult {
   const errors: LoadError[] = [];
   const chapters: Chapter[] = [];
   // Without emptyHeaders, chessops fills in Event "?" and hides that it was missing.
   parsePgn(pgnText, emptyHeaders).forEach((game, index) => {
-    const chapter = loadChapter(id, index, game, errors);
+    const chapter = loadChapter(id, index, game, defaultSide, errors);
     if (chapter) chapters.push(chapter);
   });
   return { study: { id, title, chapters }, errors };
@@ -37,7 +43,17 @@ export function studyTitle(pgnText: string): string | undefined {
   const headers = parsePgn(pgnText, emptyHeaders)[0]?.headers;
   if (!headers) return undefined;
   const fromEvent = header(headers, 'Event')?.split(':')[0]?.trim();
-  return header(headers, 'StudyName') ?? (fromEvent || undefined);
+  const title = header(headers, 'StudyName') ?? (fromEvent || undefined);
+  // Some files write their name in block capitals, such as "CARO-KANN".
+  return title && title === title.toUpperCase() ? titleCase(title) : title;
+}
+
+export function titleCase(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/(^|[^\p{L}'’])(\p{L})/gu, (_, before: string, letter: string) => {
+      return before + letter.toUpperCase();
+    });
 }
 
 export function mainline(root: readonly MoveNode[]): MoveNode[] {
@@ -50,6 +66,7 @@ function loadChapter(
   studyId: string,
   index: number,
   game: Game<PgnNodeData>,
+  defaultSide: Color,
   errors: LoadError[],
 ): Chapter | undefined {
   const { headers } = game;
@@ -85,13 +102,17 @@ function loadChapter(
     studyId,
     index,
     name,
-    orientation: header(headers, 'Orientation') === 'black' ? 'black' : 'white',
+    orientation: studentSide(header(headers, 'Orientation'), defaultSide),
     startFen: makeFen(position.toSetup()),
     intro: intro.text,
     introShapes: intro.shapes,
     root,
     mainlineLength: line.length,
   };
+}
+
+function studentSide(tag: string | undefined, fallback: Color): Color {
+  return tag === 'white' || tag === 'black' ? tag : fallback;
 }
 
 function header(headers: Map<string, string>, key: string): string | undefined {

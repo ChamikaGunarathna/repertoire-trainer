@@ -10,6 +10,7 @@ A private web app that drills opening lines and traps stored as Lichess-style st
 
 **Must have**
 - Load bundled PGN studies (Caro-Kann 23 chapters, Slav 22, Opening Traps 24).
+- Add further studies from a PGN file in Settings; the file is stored in `src/data/studies/`.
 - **Learn mode**: play a chapter with notes shown, like a Lichess interactive lesson.
 - **Drill mode**: a random chapter from the chosen pool, notes hidden, chapter name hidden until the end.
 - The opponent's moves play automatically. A wrong student move flashes red and is taken back; the student must find the right move.
@@ -76,7 +77,7 @@ import { chessgroundDests, chessgroundMove } from 'chessops/compat';
 import { makeUci, parseSquare, makeSquare } from 'chessops';
 ```
 
-PGN files are bundled with Vite's raw import: `import caro from './caro-kann-repertoire.pgn?raw';` (the types come from `vite/client`).
+PGN files are bundled with Vite's raw import: `import.meta.glob('./*.pgn', { query: '?raw', ... })` in `src/data/studies/index.ts` takes every file of the folder (the types come from `vite/client`).
 
 ---
 
@@ -158,7 +159,7 @@ export interface Study {
 1. `parsePgn(pgnText)` gives one `Game` per chapter.
 2. Per game:
    - **name** = `ChapterName` header, else `Event`, else `Chapter N`.
-   - **orientation** = `Orientation` header (`white`/`black`), default `white`.
+   - **orientation** = `Orientation` header (`white`/`black`), default `white` (`black` for a file named `*.black.pgn`).
    - **start position** = `startingPosition(game.headers)`. If it's an error, record a `LoadError` and skip the chapter.
    - **intro** = `game.comments` joined with a space, then `parseComment()` to split text and shapes.
 3. Walk the tree depth-first, carrying a cloned `Position`:
@@ -419,6 +420,17 @@ Desktop browsers. One page, no routing.
 
 ---
 
+## 11b. Adding a study from a file
+
+- Settings has a file picker and a "you play" choice for chapters without an `[Orientation]` tag.
+- The page checks the file (at least one chapter with moves; it asks before adding a file with unreadable moves), then sends it to the dev server over Vite's own websocket. That socket needs Vite's token, so other websites cannot use it.
+- `vite.studyFiles.ts` writes it into `src/data/studies/`, content unchanged. The name is reduced to `a-z`, `0-9` and `-`; an existing study is never replaced.
+- Black is recorded in the file name (`name.black.pgn`).
+- Vite picks the new file up and the app shows it without a reload. Removing a study means deleting its file.
+- This needs the dev server, which is the only way the app runs (§13).
+
+---
+
 ## 12. Testing
 
 **Unit tests (Vitest, node environment)**
@@ -442,7 +454,8 @@ Desktop browsers. One page, no routing.
   - `opponentVaries` with a seeded RNG.
 - `pickChapter.test.ts`: unseen chapters come first, the last 2 aren't repeated, weights follow `config.ts`, results are deterministic with a seed.
 - `stats.test.ts`: run result classification, `recent` capped at 5, key stability.
-- `data.test.ts`: every bundled study loads with 0 errors. Chapter counts: Caro-Kann 23, Slav 22, Opening Traps 24. Every chapter has at least one move and a valid orientation.
+- `data.test.ts`: the three original studies load with 0 errors. Chapter counts: Caro-Kann 23, Slav 22, Opening Traps 24. Every original chapter has at least one move. Added files need only one chapter with moves.
+- `studyFiles.test.ts`: safe file names, default side, and writing a study file without ever replacing one.
 
 **Manual QA per milestone**: desktop Chrome.
 - Drag and click-to-move both work.
@@ -503,6 +516,9 @@ Each milestone ends with `docker compose run --rm dev sh -c 'npm run typecheck &
 - [x] `lichess/api.ts` per §11; add, refresh and remove studies in Settings; optional token field.
 - [x] Error handling (bad ID, private without token, 429, offline).
 - **Done when:** pasting the link of one of the owner's Unlisted studies adds it to the pool and it plays like a bundled study.
+
+### Added after M5: studies from a file
+- [x] "Add PGN file" in Settings per §11b (owner request, 2026-12-12).
 
 ### M6: Extras (optional)
 The home-screen app, offline use and hosting were dropped (owner decision, 2026-12-12).

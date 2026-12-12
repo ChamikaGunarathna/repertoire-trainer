@@ -125,3 +125,16 @@ export interface StudySource {
   /** Takes a study link or ID. Rejects with an Error whose message can be shown to the user. */
   fetchStudy(link: string, token?: string): Promise<{ readonly id: string; readonly pgn: string }>;
 }
+
+/** A PGN file of the studies folder. The bundled originals carry a fixed id and title. */
+export interface StudyFile {
+  readonly fileName: string;
+  readonly id?: string;
+  readonly title?: string;
+  readonly pgn: string;
+}
+
+export interface StudyFileSaver {
+  /** Writes a new file into the studies folder. Rejects with a message that can be shown. */
+  save(fileName: string, pgn: string): Promise<void>;
+}

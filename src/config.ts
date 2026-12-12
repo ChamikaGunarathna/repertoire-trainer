@@ -17,3 +17,6 @@ export const RECENT_RESULTS_KEPT = 5;
 export const RATE_LIMIT_WAIT_MS = 60_000;
 // localStorage holds about 5 million characters; warn well before that.
 export const STORAGE_WARN_CHARS = 3_000_000;
+
+// Far above any real repertoire; stops a wrong file from being copied into the project.
+export const STUDY_FILE_MAX_CHARS = 2_000_000;

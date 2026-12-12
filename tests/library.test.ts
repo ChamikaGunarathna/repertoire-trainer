@@ -25,6 +25,14 @@ describe('studyTitle', () => {
     expect(studyTitle('1. e4 *')).toBeUndefined();
     expect(studyTitle('')).toBeUndefined();
   });
+
+  it('writes a name in block capitals like the other titles', () => {
+    const title = (name: string) => studyTitle(`[Event "${name}: One"]\n\n*`);
+    expect(title('LONDON')).toBe('London');
+    expect(title('CARO-KANN')).toBe('Caro-Kann');
+    expect(title("QUEEN'S GAMBIT (WHITE)")).toBe("Queen's Gambit (White)");
+    expect(title('My KID lines')).toBe('My KID lines');
+  });
 });
 
 describe('Lichess studies', () => {

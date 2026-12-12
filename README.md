@@ -15,6 +15,7 @@ It is a static site with no backend.
 - **Hint** reveals more each time. In Drill: the piece to move, then the note, then an arrow.
 - **Settings** (⚙): choose the drill pool (studies and side), let the opponent play side lines,
   reset progress, and export or import a backup.
+- **Add a study from a file** (in Settings): see [Studies](#studies).
 - **Lichess studies** (in Settings): paste a study link to add it. Unlisted and private studies
   need a personal token with only the `study:read` permission.
 - Keyboard: `Space` start or continue, `H` hint, `R` retry, `N` next.
@@ -50,7 +51,17 @@ After pulling changes to the dependencies, run `docker compose down -v` and then
 
 ## Studies
 
-The bundled studies live in `src/data/studies/`: Caro-Kann, Slav and Opening Traps.
+The studies are the `.pgn` files in `src/data/studies/`: Caro-Kann, Slav, Opening Traps and any
+you add.
+
+**Add one:** open Settings, choose the side you play, then **Add PGN file**. The file is copied
+into `src/data/studies/` unchanged and joins the drill pool. It never replaces an existing file.
+Commit it with git to keep it. The side applies only to chapters without an `[Orientation]` tag.
+
+You can also copy a file into the folder by hand. Then tick it in Settings to add it to the drill
+pool. Name it `something.black.pgn` if you play Black and it has no `[Orientation]` tags.
+
+**Remove one:** delete its file.
 
 ## Docs
 

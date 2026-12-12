@@ -1,5 +1,5 @@
-import type { Settings, SideFilter, Study } from '../core/types';
-import { h } from './dom';
+import type { Color, Settings, SideFilter, Study } from '../core/types';
+import { h, select } from './dom';
 
 export interface SettingsProps {
   readonly settings: Settings;
@@ -8,6 +8,10 @@ export interface SettingsProps {
   readonly progress: string;
   readonly message: string; // outcome of the last backup action
   readonly lichess: HTMLElement; // the section for studies added from Lichess
+  readonly fileSide: Color; // for added files whose chapters do not say
+  readonly fileMessage: string;
+  readonly onFileSide: (side: Color) => void;
+  readonly onAddFile: (file: File) => void;
   readonly onChange: (change: Partial<Settings>) => void;
   readonly onReset: () => void;
   readonly onExport: () => void;
@@ -67,6 +71,7 @@ export function renderSettings(props: SettingsProps): HTMLElement[] {
       settings.opponentVaries,
       (opponentVaries) => props.onChange({ opponentVaries }),
     ),
+    renderFileSection(props),
     props.lichess,
     h('p', {}, props.progress),
     h(
@@ -80,6 +85,38 @@ export function renderSettings(props: SettingsProps): HTMLElement[] {
     ...(props.message ? [h('p', { role: 'status' }, props.message)] : []),
     h('div', { class: 'controls' }, button('close-settings', 'Close', props.onClose)),
   ];
+}
+
+function renderFileSection(props: SettingsProps): HTMLElement {
+  const picker = h('input', {
+    id: 'pgn-file',
+    type: 'file',
+    accept: '.pgn',
+    hidden: true,
+    onchange: () => {
+      const chosen = picker.files?.[0];
+      if (chosen) props.onAddFile(chosen);
+    },
+  });
+  const sides: readonly Color[] = ['white', 'black'];
+  const side = select('file-side', ['White', 'Black'], sides.indexOf(props.fileSide), (index) =>
+    props.onFileSide(sides[index] ?? 'white'),
+  );
+
+  return h(
+    'fieldset',
+    {},
+    h('legend', {}, 'Add a study from a file'),
+    h('label', { class: 'row' }, h('span', {}, 'If the file does not say, you play'), side),
+    h(
+      'div',
+      { class: 'controls wrap' },
+      h('button', { id: 'add-pgn', type: 'button', onclick: () => picker.click() }, 'Add PGN file'),
+    ),
+    picker,
+    props.fileMessage !== '' && h('p', { role: 'status' }, props.fileMessage),
+    h('small', {}, 'To remove an added study, delete its file from src/data/studies.'),
+  );
 }
 
 function studyBox(props: SettingsProps, study: Study): HTMLElement {

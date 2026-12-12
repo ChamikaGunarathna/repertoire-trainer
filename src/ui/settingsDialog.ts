@@ -2,7 +2,8 @@ import { STORAGE_WARN_CHARS } from '../config';
 import { lichessStudyId, loadLichessStudy, withoutStudy, withStudy } from '../core/pgn/library';
 import { studyTitle } from '../core/pgn/loadStudy';
 import { poolChapters } from '../core/scheduler/pickChapter';
-import type { Settings, Store, StudySource } from '../core/types';
+import type { Color, Settings, Store, StudyFileSaver, StudySource } from '../core/types';
+import { addStudyFile } from './addStudyFile';
 import { h } from './dom';
 import type { Library } from './library';
 import { renderLichessSettings } from './lichessSettings';
@@ -12,12 +13,15 @@ import { renderSettings } from './settings';
 export interface SettingsDialog {
   readonly element: HTMLDialogElement;
   open(): void;
+  /** Redraws an open dialog after the studies changed. */
+  refresh(): void;
 }
 
 export interface SettingsDialogDependencies {
   readonly session: Session;
   readonly store: Store;
   readonly source: StudySource;
+  readonly saver: StudyFileSaver;
   readonly library: Library;
   /** Runs after any saved change. */
   readonly onChange: () => void;
@@ -25,11 +29,13 @@ export interface SettingsDialogDependencies {
 
 /** The settings dialog, with its backup and Lichess actions. */
 export function createSettingsDialog(deps: SettingsDialogDependencies): SettingsDialog {
-  const { session, store, source, library } = deps;
+  const { session, store, source, saver, library } = deps;
   const element = h('dialog', { class: 'settings' });
   let message = '';
   let lichessMessage = '';
   let link = '';
+  let fileSide: Color = 'white';
+  let fileMessage = '';
   let busy = false;
 
   const changed = (): void => {
@@ -73,6 +79,11 @@ export function createSettingsDialog(deps: SettingsDialogDependencies): Settings
     } else {
       return;
     }
+    changed();
+  };
+
+  const addFile = async (file: File): Promise<void> => {
+    fileMessage = await addStudyFile(file, fileSide, session, saver);
     changed();
   };
 
@@ -154,6 +165,10 @@ export function createSettingsDialog(deps: SettingsDialogDependencies): Settings
         }.`,
         message,
         lichess: renderLichess(),
+        fileSide,
+        fileMessage,
+        onFileSide: (side) => (fileSide = side),
+        onAddFile: (file) => void addFile(file),
         onChange: change,
         onReset: reset,
         onExport: exportBackup,
@@ -166,8 +181,12 @@ export function createSettingsDialog(deps: SettingsDialogDependencies): Settings
 
   return {
     element,
+    refresh() {
+      if (element.open) render();
+    },
     open() {
       message = '';
+      fileMessage = '';
       lichessMessage = busy ? lichessMessage : '';
       render();
       element.showModal();

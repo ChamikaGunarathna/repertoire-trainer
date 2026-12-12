@@ -52,6 +52,7 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
 ├── package.json
 ├── tsconfig.json
 ├── vite.config.ts
+├── vite.studyFiles.ts           # dev-server plugin: writes study files added from Settings
 ├── public/                      # static files copied as-is (icons, favicon)
 ├── src/
 │   ├── main.ts                  # entry point: wires core, board, ui, storage
@@ -61,7 +62,9 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
 │   │   ├── pgn/
 │   │   │   ├── loadStudy.ts     # PGN text -> Study (validated move tree)
 │   │   │   ├── comments.ts      # comment text + shapes helpers
-│   │   │   └── library.ts       # adding and removing Lichess studies in saved data
+│   │   │   ├── library.ts       # adding and removing Lichess studies in saved data
+│   │   │   ├── studyFiles.ts    # loading a file of the studies folder
+│   │   │   └── studyFileNames.ts # safe file names; also used by the dev server
 │   │   ├── trainer/
 │   │   │   ├── trainer.ts       # trainer state machine
 │   │   │   ├── hints.ts         # hint ladder
@@ -88,6 +91,7 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
 │   │   ├── settingsDialog.ts    # settings dialog and its actions
 │   │   ├── session.ts           # saved settings and stats while the app runs
 │   │   ├── library.ts           # bundled plus Lichess studies
+│   │   ├── addStudyFile.ts      # checks and saves a PGN file chosen in Settings
 │   │   └── lichessSettings.ts   # settings section for Lichess studies
 │   ├── storage/
 │   │   └── store.ts             # the ONLY module that touches localStorage
@@ -95,7 +99,8 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
 │   │   └── api.ts               # the ONLY module that makes network requests (milestone 5)
 │   ├── data/
 │   │   └── studies/
-│   │       ├── index.ts         # list of bundled studies (id, title, raw PGN)
+│   │       ├── index.ts         # every .pgn file here, plus ids of the originals
+│   │       ├── saveStudyFile.ts # asks the dev server to write a new study file
 │   │       ├── caro-kann-repertoire.pgn
 │   │       ├── slav-repertoire.pgn
 │   │       └── opening-traps-guided.pgn
@@ -113,6 +118,7 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
     ├── store.test.ts
     ├── lichess.test.ts
     ├── library.test.ts
+    ├── studyFiles.test.ts
     └── data.test.ts             # every bundled PGN loads and is valid
 ```
 
@@ -150,7 +156,9 @@ core    -> chessops only
 
 - The PGN files in `src/data/studies/` are the owner's content. **Never change moves, side lines or comments in them**, and don't reformat them.
 - If a PGN fails to load, report the chapter name and move path. Don't "fix" the file yourself.
-- To add a study: add the `.pgn` file and one entry in `src/data/studies/index.ts`. `tests/data.test.ts` must still pass.
+- Every `.pgn` file in `src/data/studies/` is a study. The owner adds files with **Add PGN file** in Settings or copies them in; no code change is needed. `tests/data.test.ts` must still pass.
+- The three original studies keep fixed ids and titles in `src/data/studies/index.ts`, because saved progress depends on them. Other files get the id `file:<name>`.
+- The app only creates new study files. It never overwrites or deletes one.
 
 ## Code style
 
