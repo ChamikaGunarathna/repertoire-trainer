@@ -10,7 +10,9 @@ A private, browser-based chess **pattern trainer**. It loads Lichess-style study
 - **Drill mode**: a random chapter is played with notes hidden, like a real game. A wrong move flashes red and is taken back; the user must find the right move. A Hint button reveals help step by step.
 - The app tracks mistakes per chapter and picks weak chapters more often.
 
-It's a static site: no backend. It runs on desktop and on an iPhone (home-screen web app).
+It's a static site: no backend. It runs in a desktop browser only; don't do mobile work (owner decision, 2026-12-12).
+
+**Never expose the app to the network.** Ports are published on `127.0.0.1` only (owner decision, 2026-12-12).
 
 ## Read first
 
@@ -24,7 +26,7 @@ It's a static site: no backend. It runs on desktop and on an iPhone (home-screen
 Everything runs in Docker. Don't run `npm` or `node` on the host.
 
 ```bash
-docker compose up --build                           # dev server on :5173
+docker compose up --build                           # http://localhost:5173, this computer only
 docker compose run --rm dev npm install <package>   # add a dependency
 docker compose run --rm dev npm run typecheck       # tsc --noEmit
 docker compose run --rm dev npm test                # vitest run
@@ -58,7 +60,8 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
 │   │   ├── types.ts             # Study, Chapter, MoveNode, TrainerState, ...
 │   │   ├── pgn/
 │   │   │   ├── loadStudy.ts     # PGN text -> Study (validated move tree)
-│   │   │   └── comments.ts      # comment text + shapes helpers
+│   │   │   ├── comments.ts      # comment text + shapes helpers
+│   │   │   └── library.ts       # adding and removing Lichess studies in saved data
 │   │   ├── trainer/
 │   │   │   ├── trainer.ts       # trainer state machine
 │   │   │   ├── hints.ts         # hint ladder
@@ -83,7 +86,9 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
 │   │   ├── topBar.ts            # mode toggle, chapter list, pool
 │   │   ├── settings.ts          # settings form: pool filters, backup/restore
 │   │   ├── settingsDialog.ts    # settings dialog and its actions
-│   │   └── session.ts           # saved settings and stats while the app runs
+│   │   ├── session.ts           # saved settings and stats while the app runs
+│   │   ├── library.ts           # bundled plus Lichess studies
+│   │   └── lichessSettings.ts   # settings section for Lichess studies
 │   ├── storage/
 │   │   └── store.ts             # the ONLY module that touches localStorage
 │   ├── lichess/
@@ -106,6 +111,8 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
     ├── view.test.ts
     ├── hints.test.ts
     ├── store.test.ts
+    ├── lichess.test.ts
+    ├── library.test.ts
     └── data.test.ts             # every bundled PGN loads and is valid
 ```
 

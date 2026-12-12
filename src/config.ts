@@ -12,3 +12,8 @@ export const HINT_WEIGHT = 1;
 export const STALENESS_STEP_DAYS = 3;
 export const MAX_STALENESS = 3;
 export const RECENT_RESULTS_KEPT = 5;
+
+// Lichess asks clients to wait a full minute after HTTP 429.
+export const RATE_LIMIT_WAIT_MS = 60_000;
+// localStorage holds about 5 million characters; warn well before that.
+export const STORAGE_WARN_CHARS = 3_000_000;

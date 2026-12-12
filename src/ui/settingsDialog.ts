@@ -1,6 +1,11 @@
+import { STORAGE_WARN_CHARS } from '../config';
+import { lichessStudyId, loadLichessStudy, withoutStudy, withStudy } from '../core/pgn/library';
+import { studyTitle } from '../core/pgn/loadStudy';
 import { poolChapters } from '../core/scheduler/pickChapter';
-import type { Settings, Store, Study } from '../core/types';
+import type { Settings, Store, StudySource } from '../core/types';
 import { h } from './dom';
+import type { Library } from './library';
+import { renderLichessSettings } from './lichessSettings';
 import type { Session } from './session';
 import { renderSettings } from './settings';
 
@@ -9,19 +14,27 @@ export interface SettingsDialog {
   open(): void;
 }
 
-/** The settings dialog and its backup actions. `onChange` runs after any saved change. */
-export function createSettingsDialog(
-  session: Session,
-  store: Store,
-  studies: readonly Study[],
-  onChange: () => void,
-): SettingsDialog {
+export interface SettingsDialogDependencies {
+  readonly session: Session;
+  readonly store: Store;
+  readonly source: StudySource;
+  readonly library: Library;
+  /** Runs after any saved change. */
+  readonly onChange: () => void;
+}
+
+/** The settings dialog, with its backup and Lichess actions. */
+export function createSettingsDialog(deps: SettingsDialogDependencies): SettingsDialog {
+  const { session, store, source, library } = deps;
   const element = h('dialog', { class: 'settings' });
   let message = '';
+  let lichessMessage = '';
+  let link = '';
+  let busy = false;
 
   const changed = (): void => {
     render();
-    onChange();
+    deps.onChange();
   };
 
   const change = (settings: Partial<Settings>): void => {
@@ -63,8 +76,69 @@ export function createSettingsDialog(
     changed();
   };
 
+  const download = async (from: string, done: string): Promise<void> => {
+    busy = true;
+    lichessMessage = 'Loading from Lichess…';
+    render();
+    try {
+      const { id, pgn } = await source.fetchStudy(from, session.data().lichess.token);
+      const study = { id, title: studyTitle(pgn) ?? id, pgn, fetchedAt: Date.now() };
+      const { chapters } = loadLichessStudy(study).study;
+      if (!chapters.some((chapter) => chapter.mainlineLength > 0)) {
+        throw new Error('That study has no moves to drill.');
+      }
+      session.update((data) => withStudy(data, study));
+      link = '';
+      lichessMessage = session.persistent()
+        ? `${done} ${study.title}.`
+        : `${done} ${study.title}, but your browser could not save it.`;
+    } catch (error) {
+      lichessMessage = error instanceof Error ? error.message : 'Could not load the study.';
+    }
+    busy = false;
+    changed();
+  };
+
+  const remove = (id: string): void => {
+    const title = session.data().lichess.studies.find((study) => study.id === id)?.title ?? id;
+    if (!window.confirm(`Remove "${title}" from this app? It stays on Lichess.`)) return;
+    session.update((data) => withoutStudy(data, id));
+    lichessMessage = `Removed ${title}.`;
+    changed();
+  };
+
+  const setToken = (token: string): void => {
+    session.update((data) => {
+      const { studies } = data.lichess;
+      return { ...data, lichess: token ? { studies, token } : { studies } };
+    });
+  };
+
+  const renderLichess = (): HTMLElement => {
+    const data = session.data();
+    const studies = library.studies();
+    return renderLichessSettings({
+      studies: data.lichess.studies.map(({ id, title }) => ({
+        id,
+        title,
+        chapters: studies.find((study) => study.id === lichessStudyId(id))?.chapters.length ?? 0,
+      })),
+      link,
+      token: data.lichess.token ?? '',
+      busy,
+      message: lichessMessage,
+      storageNearlyFull: JSON.stringify(data).length > STORAGE_WARN_CHARS,
+      onLink: (value) => (link = value),
+      onAdd: () => void download(link, 'Added'),
+      onRefresh: (id) => void download(id, 'Refreshed'),
+      onRemove: remove,
+      onToken: setToken,
+    });
+  };
+
   const render = (): void => {
     const { settings, stats } = session.data();
+    const studies = library.studies();
     const chapters = studies.flatMap((study) => study.chapters);
     const drilled = chapters.filter((chapter) => stats[chapter.key]);
     const runs = drilled.reduce((sum, chapter) => sum + (stats[chapter.key]?.runs ?? 0), 0);
@@ -75,8 +149,11 @@ export function createSettingsDialog(
         settings,
         studies,
         poolSize: poolChapters(studies, settings).length,
-        progress: `Progress: ${drilled.length} of ${chapters.length} chapters drilled, ${runs} ${runs === 1 ? 'run' : 'runs'}.`,
+        progress: `Progress: ${drilled.length} of ${chapters.length} chapters drilled, ${runs} ${
+          runs === 1 ? 'run' : 'runs'
+        }.`,
         message,
+        lichess: renderLichess(),
         onChange: change,
         onReset: reset,
         onExport: exportBackup,
@@ -91,6 +168,7 @@ export function createSettingsDialog(
     element,
     open() {
       message = '';
+      lichessMessage = busy ? lichessMessage : '';
       render();
       element.showModal();
     },

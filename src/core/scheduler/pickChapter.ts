@@ -13,10 +13,14 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** The chapters Drill mode may pick, given the study and side settings. */
 export function poolChapters(studies: readonly Study[], settings: Settings): Chapter[] {
-  return studies
-    .filter((study) => settings.poolStudyIds.includes(study.id))
-    .flatMap((study) => study.chapters)
-    .filter((chapter) => settings.side === 'both' || chapter.orientation === settings.side);
+  return (
+    studies
+      .filter((study) => settings.poolStudyIds.includes(study.id))
+      .flatMap((study) => study.chapters)
+      .filter((chapter) => settings.side === 'both' || chapter.orientation === settings.side)
+      // A chapter that is only text has nothing to drill.
+      .filter((chapter) => chapter.mainlineLength > 0)
+  );
 }
 
 /** Weak chapters and chapters not run for a while weigh more. */

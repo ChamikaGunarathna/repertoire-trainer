@@ -120,3 +120,8 @@ export interface Store {
   /** Undefined when the text is not a backup from this app. */
   parseBackup(text: string): SavedData | undefined;
 }
+
+export interface StudySource {
+  /** Takes a study link or ID. Rejects with an Error whose message can be shown to the user. */
+  fetchStudy(link: string, token?: string): Promise<{ readonly id: string; readonly pgn: string }>;
+}

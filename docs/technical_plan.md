@@ -15,11 +15,10 @@ A private web app that drills opening lines and traps stored as Lichess-style st
 - The opponent's moves play automatically. A wrong student move flashes red and is taken back; the student must find the right move.
 - Hint ladder: piece to move, then the note, then an arrow showing the move.
 - Mistake tracking per chapter; weak chapters come up more often.
-- Works on desktop browsers and iPhone Safari (and as a home-screen app).
+- Works in desktop browsers. No mobile support is needed (owner decision, 2026-12-12).
 
 **Later (planned milestones)**
 - Load studies straight from Lichess by study link.
-- Offline home-screen app (PWA) and hosting.
 - Optional: "opponent varies" (the opponent may pick side lines), spaced repetition with FSRS.
 
 **Not in scope**
@@ -43,7 +42,6 @@ Use current stable versions. At the time of writing (Dec 2026):
 | Chess rules + PGN | `chessops` | 0.15.x | GPL-3.0-or-later |
 | Tests | `vitest` | 5.x | MIT |
 | Formatting | `prettier` | 3.x | MIT |
-| PWA (milestone 6) | `vite-plugin-pwa` | 2.x | MIT |
 | Spaced repetition (optional) | `ts-fsrs` | 6.x | MIT |
 
 If a tool doesn't work with the newest TypeScript major yet, pin the previous major.
@@ -377,13 +375,13 @@ interface StoreV1 {
 
 - `load()` returns defaults if the data is missing, broken or a different version. If a future version needs migrating, add `migrate(from)`.
 - Wrap all access in try/catch; on failure keep an in-memory copy and show a small "progress won't be saved" notice.
-- Settings screen: **Export backup** (download JSON) and **Import backup** (file picker). iPhone home-screen apps can lose storage, so this is the safety net.
+- Settings screen: **Export backup** (download JSON) and **Import backup** (file picker). Browser storage can be cleared, so this is the safety net.
 
 ---
 
 ## 10. UI (`ui/`)
 
-Mobile first. One page, no routing.
+Desktop browsers. One page, no routing.
 
 ```
 ┌───────────────────────────────┐
@@ -411,10 +409,10 @@ Mobile first. One page, no routing.
 
 ## 11. Loading studies from Lichess (milestone 5, `lichess/api.ts`)
 
-- Endpoint: `GET https://lichess.org/api/study/{studyId}.pgn?comments=true&variations=true&clocks=false`.
+- Endpoint: `GET https://lichess.org/api/study/{studyId}.pgn?comments=true&variations=true&clocks=false&orientation=true`. `orientation` is off by default; without it every chapter loads with White as the student.
 - Accept a full study URL or an 8-character ID; pull the ID out with a regex.
 - Cross-site requests: Lichess sends `Access-Control-Allow-Origin: *` on `/api/` paths, so the browser can call it directly.
-- Public and Unlisted studies need no login. Private studies need a personal token with the `study:read` scope, sent as `Authorization: Bearer <token>`. The user types the token into Settings; it's stored only in localStorage.
+- Public studies need no login. The Lichess API docs say Unlisted studies need a token too (not yet confirmed with a real one). Unlisted and private studies use a personal token with the `study:read` scope, sent as `Authorization: Bearer <token>`. The user types the token into Settings; it's stored only in localStorage.
 - The endpoint is rate-limited: one request at a time; on HTTP 429, wait and tell the user. Cache the PGN text in storage and offer a "Refresh" button per study.
 - Lichess exports add headers like `ChapterMode` and `ChapterURL`, and may add `[%clk]`/`[%eval]` in comments. `parseComment()` already strips those, so the loader works unchanged.
 - Watch the storage size: localStorage is about 5 MB. Show a warning past 3 MB.
@@ -446,8 +444,8 @@ Mobile first. One page, no routing.
 - `stats.test.ts`: run result classification, `recent` capped at 5, key stability.
 - `data.test.ts`: every bundled study loads with 0 errors. Chapter counts: Caro-Kann 23, Slav 22, Opening Traps 24. Every chapter has at least one move and a valid orientation.
 
-**Manual QA per milestone**: desktop Chrome and iPhone Safari.
-- Drag and tap-to-move both work.
+**Manual QA per milestone**: desktop Chrome.
+- Drag and click-to-move both work.
 - Board flipped correctly for Black chapters.
 - Promotion picker works.
 - Wrong move flashes and snaps back.
@@ -455,16 +453,11 @@ Mobile first. One page, no routing.
 
 ---
 
-## 13. Running and deployment
+## 13. Running
 
 - Docker is the only supported way to run the app (owner decision, 2026-12-12).
-- For now there is only a development environment: `compose.yaml` has one service, `dev` (Vite on port 5173).
-- Production serving, deployment, the PWA and offline use are deferred until the owner asks for them (milestone 6). The notes below are kept for then.
-- PWA with `vite-plugin-pwa`:
-  - manifest (name, short_name, 192 and 512 px icons, `display: standalone`, theme colour);
-  - precache the built assets so drills work offline.
-- HTTPS: offline use needs a service worker, which browsers only allow over HTTPS (or on `localhost`). The iPhone therefore needs HTTPS in front of the app, for example a reverse proxy with a certificate, or a tunnel. Decide when M6 starts.
-- On iPhone: open the site in Safari → Share → Add to Home Screen.
+- There is only a development environment: `compose.yaml` has one service, `dev` (Vite on port 5173).
+- The port is published on `127.0.0.1` only. The app is never deployed or exposed to the network (owner decision, 2026-12-12).
 
 ---
 
@@ -503,19 +496,17 @@ Each milestone ends with `docker compose run --rm dev sh -c 'npm run typecheck &
 ### M4: Stats, weighted picking, settings
 - [x] `stats.ts` and weighted `pickChapter` per §8, with tests.
 - [x] `storage/store.ts` per §9; settings screen (pool studies, side filter, opponent varies, reset stats, export/import).
-- [x] Mobile and desktop layouts per §10.
+- [x] Layouts per §10.
 - **Done when:** progress survives a reload, chapters with recent mistakes visibly come up more often, and a backup can be exported and imported.
 
 ### M5: Load studies from Lichess
-- [ ] `lichess/api.ts` per §11; add, refresh and remove studies in Settings; optional token field.
-- [ ] Error handling (bad ID, private without token, 429, offline).
+- [x] `lichess/api.ts` per §11; add, refresh and remove studies in Settings; optional token field.
+- [x] Error handling (bad ID, private without token, 429, offline).
 - **Done when:** pasting the link of one of the owner's Unlisted studies adds it to the pool and it plays like a bundled study.
 
-### M6: Home-screen app and hosting (deferred)
-- [ ] PWA manifest, icons, offline precache.
-- [ ] Hosting with HTTPS (method to be decided).
+### M6: Extras (optional)
+The home-screen app, offline use and hosting were dropped (owner decision, 2026-12-12).
 - [ ] Optional: FSRS scheduling behind a setting.
-- **Done when:** the app installs on the iPhone home screen and a drill works in airplane mode.
 
 ---
 
@@ -528,6 +519,6 @@ Each milestone ends with `docker compose run --rm dev sh -c 'npm run typecheck &
 5. **First move by the student** (White chapters): the intro is the first prompt.
 6. **Shape-only comments**: treat them as having no text, so no empty bubble.
 7. **Chessground sizing**: the container must have a real size before `Chessground()` is called.
-8. **Safari storage**: localStorage can throw in private mode and can be cleared for home-screen apps; keep the in-memory fallback and the backup feature.
+8. **Browser storage**: localStorage can throw in private mode and can be cleared; keep the in-memory fallback and the backup feature.
 9. **Licence**: GPL-3.0-or-later because of chessground and chessops.
 10. **Lichess rate limits**: one request at a time, cache results, handle 429.

@@ -32,6 +32,14 @@ export function loadStudy(id: string, title: string, pgnText: string): LoadResul
   return { study: { id, title, chapters }, errors };
 }
 
+/** The study's own name, from the headers Lichess writes. */
+export function studyTitle(pgnText: string): string | undefined {
+  const headers = parsePgn(pgnText, emptyHeaders)[0]?.headers;
+  if (!headers) return undefined;
+  const fromEvent = header(headers, 'Event')?.split(':')[0]?.trim();
+  return header(headers, 'StudyName') ?? (fromEvent || undefined);
+}
+
 export function mainline(root: readonly MoveNode[]): MoveNode[] {
   const line: MoveNode[] = [];
   for (let node = root[0]; node; node = node.children[0]) line.push(node);

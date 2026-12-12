@@ -5,7 +5,7 @@ them, either as guided lessons (Learn mode) or with the notes hidden (Drill mode
 
 It is a static site with no backend.
 
-> Status: early development. Loading studies straight from Lichess is not built yet.
+> Status: early development.
 
 ## Using it
 
@@ -15,9 +15,11 @@ It is a static site with no backend.
 - **Hint** reveals more each time. In Drill: the piece to move, then the note, then an arrow.
 - **Settings** (⚙): choose the drill pool (studies and side), let the opponent play side lines,
   reset progress, and export or import a backup.
+- **Lichess studies** (in Settings): paste a study link to add it. Unlisted and private studies
+  need a personal token with only the `study:read` permission.
 - Keyboard: `Space` start or continue, `H` hint, `R` retry, `N` next.
 
-Progress is kept in the browser, separately for each browser and address. Use a backup to move it.
+Progress is kept in the browser, separately for each browser. Use a backup to move it.
 
 ## Requirements
 
@@ -30,8 +32,7 @@ docker compose up --build    # dev server: http://localhost:5173
 docker compose down          # stop
 ```
 
-Other devices on your network can open `http://<computer-ip>:5173`, for example to test
-on a phone.
+The server only accepts connections from this computer. It is made for desktop browsers.
 
 ## Development
 

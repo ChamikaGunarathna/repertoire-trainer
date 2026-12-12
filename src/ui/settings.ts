@@ -7,6 +7,7 @@ export interface SettingsProps {
   readonly poolSize: number;
   readonly progress: string;
   readonly message: string; // outcome of the last backup action
+  readonly lichess: HTMLElement; // the section for studies added from Lichess
   readonly onChange: (change: Partial<Settings>) => void;
   readonly onReset: () => void;
   readonly onExport: () => void;
@@ -66,6 +67,7 @@ export function renderSettings(props: SettingsProps): HTMLElement[] {
       settings.opponentVaries,
       (opponentVaries) => props.onChange({ opponentVaries }),
     ),
+    props.lichess,
     h('p', {}, props.progress),
     h(
       'div',
