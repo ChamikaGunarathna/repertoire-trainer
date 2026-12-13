@@ -20,7 +20,13 @@ export function createStore(
 ): Store {
   const defaults: SavedData = {
     version: 1,
-    settings: { mode: 'learn', poolStudyIds: defaultPool, side: 'both', opponentVaries: false },
+    settings: {
+      mode: 'learn',
+      poolStudyIds: defaultPool,
+      side: 'both',
+      opponentVaries: false,
+      sound: true,
+    },
     stats: {},
     lichess: { studies: [] },
   };
@@ -87,7 +93,7 @@ function parseData(text: string, fallback: Settings): SavedData | undefined {
 }
 
 function readSettings(value: Record<string, unknown>, fallback: Settings): Settings {
-  const { mode, poolStudyIds, side, opponentVaries } = value;
+  const { mode, poolStudyIds, side, opponentVaries, sound } = value;
   return {
     mode: mode === 'learn' || mode === 'drill' ? mode : fallback.mode,
     poolStudyIds: Array.isArray(poolStudyIds)
@@ -95,6 +101,7 @@ function readSettings(value: Record<string, unknown>, fallback: Settings): Setti
       : fallback.poolStudyIds,
     side: side === 'white' || side === 'black' || side === 'both' ? side : fallback.side,
     opponentVaries: typeof opponentVaries === 'boolean' ? opponentVaries : fallback.opponentVaries,
+    sound: typeof sound === 'boolean' ? sound : fallback.sound,
   };
 }
 

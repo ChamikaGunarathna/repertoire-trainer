@@ -406,6 +406,7 @@ Desktop browsers. One page, no routing.
 - Keyboard: `H` hint, `N` next, `R` retry, `Space` start.
 - `ui/dom.ts`: a tiny `h(tag, attrs, ...children)` helper. Re-render the panel fully on each state change (it's small). Only the board uses an incremental `set()`.
 - Show PGN load errors in a dismissable banner with chapter name and move.
+- Sounds: `core/trainer/sound.ts` picks them from a change of state (move, capture, castle, check, wrong, done); `ui/sounds.ts` plays them. Pieces are recordings of wood in `public/sounds/` (Kenney "Impact Sounds", CC0); wrong, check ping and done are synthesised with Web Audio. On by default, with a switch in Settings.
 - Text uses the system font; respect dark mode with `prefers-color-scheme`.
 
 ---
@@ -521,6 +522,9 @@ Each milestone ends with `docker compose run --rm dev sh -c 'npm run typecheck &
 
 ### Added after M5: studies from a file
 - [x] "Add PGN file" in Settings per §11b (owner request, 2026-12-12).
+
+### Added after M5: sounds
+- [x] Sounds for moves, wrong moves and finished chapters, per §10 (owner request, 2026-12-13).
 
 ### M6: Extras (optional)
 The home-screen app, offline use and hosting were dropped (owner decision, 2026-12-12).

@@ -56,6 +56,7 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
 ├── vite.config.ts
 ├── vite.studyFiles.ts           # dev-server plugin: writes study files added from Settings
 ├── public/                      # static files copied as-is (icons, favicon)
+│   └── sounds/                  # recorded piece sounds (CC0) and their licence
 ├── src/
 │   ├── main.ts                  # entry point: wires core, board, ui, storage
 │   ├── config.ts                # tunable constants (delays, weights, limits)
@@ -70,6 +71,7 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
 │   │   ├── trainer/
 │   │   │   ├── trainer.ts       # trainer state machine
 │   │   │   ├── hints.ts         # hint ladder
+│   │   │   ├── sound.ts         # which sounds a change of state makes
 │   │   │   └── view.ts          # boardView(state): fen, dests, shapes as plain data
 │   │   ├── scheduler/
 │   │   │   └── pickChapter.ts   # weighted random chapter choice
@@ -89,6 +91,7 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
 │   │   ├── app.ts               # layout, owns timers (opponent delay, takeback delay)
 │   │   ├── panel.ts             # notes, feedback, buttons
 │   │   ├── keyboard.ts          # shortcuts: H, N, R, Space
+│   │   ├── sounds.ts            # plays piece recordings and synthesised signals
 │   │   ├── topBar.ts            # mode toggle, chapter list, pool
 │   │   ├── settings.ts          # settings form: pool filters, backup/restore
 │   │   ├── settingsDialog.ts    # settings dialog and its actions
@@ -120,6 +123,8 @@ Before saying a task is done, run `docker compose run --rm dev sh -c 'npm run ty
     ├── stats.test.ts
     ├── view.test.ts
     ├── hints.test.ts
+    ├── sound.test.ts
+    ├── sounds.test.ts
     ├── store.test.ts
     ├── lichess.test.ts
     ├── library.test.ts

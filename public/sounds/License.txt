@@ -1,0 +1,7 @@
+wood-light-*.ogg and wood-medium-*.ogg are from "Impact Sounds" by Kenney (https://kenney.nl),
+released into the public domain under CC0 1.0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Pack page: https://kenney.nl/assets/impact-sounds
+Copied from https://github.com/Boyquotes/kenney-impact-sounds-for-godot
+(impact_wood_light_00*.ogg and impact_wood_medium_00*.ogg, renamed, otherwise unchanged).

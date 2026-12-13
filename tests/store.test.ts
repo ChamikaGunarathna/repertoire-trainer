@@ -18,7 +18,13 @@ const open = (backend: Backend) => createStore(['caro', 'slav'], () => backend);
 function changed(data: SavedData): SavedData {
   return {
     ...data,
-    settings: { mode: 'drill', poolStudyIds: ['slav'], side: 'black', opponentVaries: true },
+    settings: {
+      mode: 'drill',
+      poolStudyIds: ['slav'],
+      side: 'black',
+      opponentVaries: true,
+      sound: false,
+    },
     stats: { 'slav:1': { runs: 2, cleanRuns: 1, lastRunAt: 5, recent: ['mistakes', 'clean'] } },
   };
 }
@@ -31,6 +37,7 @@ describe('store', () => {
       poolStudyIds: ['caro', 'slav'],
       side: 'both',
       opponentVaries: false,
+      sound: true,
     });
     expect(data.stats).toEqual({});
   });
