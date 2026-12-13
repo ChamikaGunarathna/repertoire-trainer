@@ -2,6 +2,7 @@ import { createBoard } from '../board/board';
 import { OPPONENT_DELAY_MS, RECENT_CHAPTERS_EXCLUDED, TAKEBACK_DELAY_MS } from '../config';
 import type { LoadResult } from '../core/pgn/loadStudy';
 import { pickChapter, poolChapters } from '../core/scheduler/pickChapter';
+import { soundCues } from '../core/trainer/sound';
 import { boardUci, createTrainer, reduce } from '../core/trainer/trainer';
 import { boardView, panelView } from '../core/trainer/view';
 import type {
@@ -20,6 +21,7 @@ import { createLibrary } from './library';
 import { renderErrors, renderPanel } from './panel';
 import { createSession } from './session';
 import { createSettingsDialog } from './settingsDialog';
+import { createSoundPlayer } from './sounds';
 import { renderTopBar } from './topBar';
 
 export interface AppDependencies {
@@ -42,6 +44,7 @@ export function startApp(root: HTMLElement, dependencies: AppDependencies): App 
   const boardElement = h('div', { class: 'board' });
   const panel = h('section', { class: 'panel' });
   const session = createSession(store);
+  const sounds = createSoundPlayer();
   const library = createLibrary(bundled, session);
   const settingsDialog = createSettingsDialog({
     session,
@@ -93,6 +96,7 @@ export function startApp(root: HTMLElement, dependencies: AppDependencies): App 
     if (next !== previous) {
       trainer = next;
       if (next.phase === 'done' && previous.phase !== 'done') session.recordFinishedRun(next);
+      if (session.data().settings.sound) sounds.play(soundCues(previous, next));
       schedule(next);
     }
     // Render even without a change: a rejected move has to be put back on the board.

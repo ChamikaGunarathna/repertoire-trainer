@@ -87,6 +87,7 @@ describe('poolChapters', () => {
     poolStudyIds: ['t'],
     side: 'both',
     opponentVaries: false,
+    sound: true,
   };
   const black = loadStudy('b', 'B', '[Orientation "black"]\n\n1. e4 e5 *').study;
 

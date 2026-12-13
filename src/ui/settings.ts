@@ -71,6 +71,7 @@ export function renderSettings(props: SettingsProps): HTMLElement[] {
       settings.opponentVaries,
       (opponentVaries) => props.onChange({ opponentVaries }),
     ),
+    check('sound', 'Sounds', 'checkbox', settings.sound, (sound) => props.onChange({ sound })),
     renderFileSection(props),
     props.lichess,
     h('p', {}, props.progress),

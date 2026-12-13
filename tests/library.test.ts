@@ -6,7 +6,13 @@ import type { LichessStudy, SavedData } from '../src/core/types';
 
 const empty: SavedData = {
   version: 1,
-  settings: { mode: 'drill', poolStudyIds: ['caro'], side: 'both', opponentVaries: false },
+  settings: {
+    mode: 'drill',
+    poolStudyIds: ['caro'],
+    side: 'both',
+    opponentVaries: false,
+    sound: true,
+  },
   stats: {},
   lichess: { studies: [] },
 };

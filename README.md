@@ -20,8 +20,10 @@ _The screenshots use a small demo study._
 - **Drill**: a random chapter with its name and notes hidden. Chapters you got wrong, or have not
   run for a while, come up more often. Next picks another one.
 - **Hint** reveals more each time. In Drill: the piece to move, then the note, then an arrow.
+- **Sounds** for moves, captures, castling, checks, wrong moves and a finished chapter. Turn them
+  off in Settings.
 - **Settings** (⚙): choose the drill pool (studies and side), let the opponent play side lines,
-  reset progress, and export or import a backup.
+  switch sounds on or off, reset progress, and export or import a backup.
 - **Add a study from a file** (in Settings): see [Studies](#studies).
 - **Lichess studies** (in Settings): paste a study link to add it. Unlisted and private studies
   need a personal token with only the `study:read` permission.
@@ -87,6 +89,7 @@ warranty. See [LICENSE](LICENSE).
 It uses [chessground](https://github.com/lichess-org/chessground) and
 [chessops](https://github.com/niklasf/chessops), both GPL-3.0-or-later. The piece drawings in
 `src/styles/pieces/` are the cburnett set by Colin M.L. Burnett, as shipped with chessground,
-changed to have thinner grey outlines.
+changed to have thinner grey outlines. The wood sounds in `public/sounds/` are from Kenney's
+"Impact Sounds" (CC0).
 
 Study files you add are your own content and are not covered by this licence.

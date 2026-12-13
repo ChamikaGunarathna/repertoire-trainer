@@ -84,7 +84,10 @@ export interface Settings {
   readonly poolStudyIds: readonly string[]; // studies that Drill mode picks from
   readonly side: SideFilter; // filters the pool by student side
   readonly opponentVaries: boolean;
+  readonly sound: boolean;
 }
+
+export type SoundCue = 'move' | 'capture' | 'castle' | 'check' | 'wrong' | 'done';
 
 export type RunResult = 'clean' | 'hints' | 'mistakes';
 
